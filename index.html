@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="도봉동 실내스포츠센터 1층 수영 · 2층 GX·헬스 · 3층 실내체육관 프로그램 시간표와 이용 안내">
-<meta name="theme-color" content="#faf9f4">
+<meta name="theme-color" content="#F4EFE6">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="D-MSG 도봉 모바일 스마트 가이드 · 도봉동 실내스포츠센터">
 <meta property="og:description" content="수영 · GX · 헬스 · 실내체육관 프로그램 시간표와 이용 안내">
@@ -1074,6 +1074,592 @@
   .us-dsel>span{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:5px}
   .us-h small{font-size:12.5px;color:var(--ink-3);font-weight:600}
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+  /* ══════════════════════════════════════════════════════════════
+     D-MSG 2.0 테마 (2026.12) — QR 안내판과 같은 톤
+     차콜 #26272B · 브라스 골드 #C9A567 · 샌드 #F4EFE6
+     ※ 아래 블록만 지우면 이전 디자인으로 돌아갑니다.
+     ══════════════════════════════════════════════════════════════ */
+  :root{
+    --char:#26272B; --char-2:#3A3B40;
+    --gold:#C9A567; --gold-d:#8A6A2F; --gold-soft:#F4EAD6; --gold-band:#E6D3AC;
+    --sand:#F4EFE6; --sand-2:#EBE3D5; --sand-3:#DDD2BF;
+    --on-char:#FFFFFF;
+
+    --bg:var(--sand); --surface:#FFFFFF;
+    --ink:#26272B; --ink-2:#4B4C52; --ink-3:#85817A;
+    --line:rgba(38,39,43,.10); --line-2:rgba(38,39,43,.18);
+    --shadow:0 1px 2px rgba(38,39,43,.04), 0 14px 30px -18px rgba(38,39,43,.30);
+    --hero-accent:var(--gold);
+    --alert:#A4473A;
+
+    --swim:var(--char); --swim-soft:#FAF6EF; --swim-band:var(--sand-2);
+    --gx:var(--char);   --gx-soft:#FAF6EF;   --gx-band:var(--sand-2);
+    --gym:var(--char);  --gym-soft:#FAF6EF;  --gym-band:var(--sand-2);
+    --info:var(--char); --info-soft:#FAF6EF; --info-band:var(--sand-2);
+    --home:var(--char); --home-soft:#FAF6EF; --home-band:var(--sand-2);
+
+    /* 시간표 종목 구분: 원색 대신 같은 계열의 차분한 톤 */
+    --lg-yoga:#F1E7D3;   --lg-yoga-ink:#7A5A22;
+    --lg-dance:#EFDFD6;  --lg-dance-ink:#80483A;
+    --lg-pos:#E6E4DF;    --lg-pos-ink:#45464C;
+    --lg-tt:#E7E2D8;     --lg-tt-ink:#5A5244;
+    --lg-bball:#F2E0C4;  --lg-bball-ink:#87561A;
+    --lg-futsal:#E5E1E4; --lg-futsal-ink:#5C5260;
+    --lg-rent:#ECEAE5;   --lg-rent-ink:#66655F;
+    --lg-clean:#2E2F33;  --lg-clean-ink:#E9D3A2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --gold:#D6B678; --gold-d:#D6B678; --gold-soft:#2E2A22; --gold-band:#4A4130;
+      --sand:#16171A; --sand-2:#2A2B30; --sand-3:#3A3B41;
+      --bg:#16171A; --surface:#1F2024;
+      --ink:#F2EEE6; --ink-2:#C9C5BD; --ink-3:#8E8A83;
+      --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -18px rgba(0,0,0,.7);
+      --alert:#E08A7C;
+      --swim:#F2EEE6; --swim-soft:#25262A; --swim-band:#33343A;
+      --gx:#F2EEE6;   --gx-soft:#25262A;   --gx-band:#33343A;
+      --gym:#F2EEE6;  --gym-soft:#25262A;  --gym-band:#33343A;
+      --info:#F2EEE6; --info-soft:#25262A; --info-band:#33343A;
+      --home:#F2EEE6; --home-soft:#25262A; --home-band:#33343A;
+      --lg-yoga:#3A3123;   --lg-yoga-ink:#E7CB92;
+      --lg-dance:#3B2C27;  --lg-dance-ink:#E6B3A3;
+      --lg-pos:#2E2F34;    --lg-pos-ink:#D8D6D1;
+      --lg-tt:#332F28;     --lg-tt-ink:#D9CDB6;
+      --lg-bball:#3D3020;  --lg-bball-ink:#EBBF7E;
+      --lg-futsal:#312D33; --lg-futsal-ink:#D6C8DA;
+      --lg-rent:#2B2C30;   --lg-rent-ink:#B8B5AE;
+      --lg-clean:#0F1012;  --lg-clean-ink:#D6B678;
+    }
+  }
+
+  body{background:var(--bg);color:var(--ink);letter-spacing:-.01em}
+  .wrap{padding:0 14px 64px}
+
+  /* 카드 색: 모든 카드를 같은 톤으로 */
+  .card[class*="ac-"],.sheet,footer.page{--sec:var(--ink);--sec-soft:var(--gx-soft);--sec-band:var(--gx-band)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .card[class*="ac-"],
+    :root:not([data-theme="light"]) .sheet{--sec:var(--ink);--sec-soft:var(--gx-soft);--sec-band:var(--gx-band)}
+  }
+
+  /* ── 히어로: 사진 강조 + 음영 ── */
+  .hero{
+    aspect-ratio:10/7.4;border-radius:24px;margin-top:12px;background:var(--char);
+    box-shadow:0 2px 6px rgba(38,39,43,.10), 0 22px 40px -22px rgba(38,39,43,.55);
+  }
+  .hero-img{background-position:center 40%;transform:scale(1.04)}
+  .hero::after,
+  :root[data-theme="dark"] .hero::after{
+    background:
+      linear-gradient(to top,rgba(24,25,28,.94) 0%,rgba(24,25,28,.70) 30%,rgba(24,25,28,.18) 62%,rgba(24,25,28,0) 78%),
+      linear-gradient(to bottom,rgba(24,25,28,.38) 0%,rgba(24,25,28,0) 26%);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .hero::after{
+      background:
+        linear-gradient(to top,rgba(24,25,28,.94) 0%,rgba(24,25,28,.70) 30%,rgba(24,25,28,.18) 62%,rgba(24,25,28,0) 78%),
+        linear-gradient(to bottom,rgba(24,25,28,.38) 0%,rgba(24,25,28,0) 26%);
+    }
+  }
+  .hero-org{
+    position:absolute;left:14px;top:14px;z-index:1;
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.94);color:#26272B;border-radius:99px;
+    padding:5px 12px 5px 6px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 4px 14px -6px rgba(0,0,0,.35);
+  }
+  .hero-org img{width:20px;height:20px;object-fit:contain;display:block}
+  .hero-org i{font-style:normal;font-weight:600;color:#6B6862;padding-left:7px;border-left:1px solid rgba(38,39,43,.18)}
+  .hero-in{left:18px;right:18px;bottom:16px;align-items:flex-start;gap:0}
+  .hero-mark{
+    font-family:var(--ff);font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em;color:#fff;
+  }
+  .hero-mark i{display:inline-block;width:.34em;height:.13em;border-radius:.07em;background:var(--gold);
+    vertical-align:.27em;margin:0 .07em;color:transparent;overflow:hidden;font-style:normal;line-height:0}
+  .hero-en{
+    margin-top:7px;font-size:9.5px;letter-spacing:.2em;color:var(--gold);opacity:1;font-weight:700;
+  }
+  .hero-name{
+    margin-top:3px;padding-top:0;font-size:16px;font-weight:700;color:#fff;letter-spacing:-.03em;
+  }
+  .hero-name::before{display:none}
+  .hero-today{
+    margin-top:11px;display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;color:#fff;letter-spacing:-.01em;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    padding:6px 12px 6px 10px;border-radius:99px;
+  }
+  .hero-today:empty{display:none}
+  .hero-today::before{
+    content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,165,103,.28);
+  }
+  .hero-today.off::before{background:#E08A7C;box-shadow:0 0 0 3px rgba(224,138,124,.28)}
+  .hero-today b{font-weight:600;opacity:.82}
+  body.big .hero-mark{font-size:46px}
+  body.big .hero-name{font-size:19px}
+  body.big .hero-today{font-size:15px}
+  body.big .hero-en{font-size:11px}
+
+  /* ── 탭 ── */
+  nav{background:color-mix(in srgb, var(--bg) 90%, transparent);border-bottom:0;padding:10px 0;margin:12px 0 16px;gap:6px}
+  nav button{border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);box-shadow:0 1px 2px rgba(38,39,43,.04)}
+  nav button[aria-selected="true"],
+  nav button[data-p][aria-selected="true"]{
+    background:var(--char);color:#fff;border-color:var(--char);
+    box-shadow:inset 0 -3px 0 var(--gold), 0 8px 16px -10px rgba(38,39,43,.6);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) nav button[aria-selected="true"]{background:var(--gold);color:#16171A;border-color:var(--gold);box-shadow:none}
+  }
+
+  /* ── 카드 ── */
+  .card{border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .card-head{background:var(--surface);border-bottom:1px solid var(--line);padding:15px 17px 13px;gap:12px}
+  .card-head h2{color:var(--ink);font-size:17px;letter-spacing:-.03em}
+  .hen{color:var(--gold-d);opacity:1;letter-spacing:.16em}
+  .hic{width:38px;height:38px;border-radius:12px;background:var(--char);color:var(--gold);border:0}
+  .hic svg{width:20px;height:20px}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .hic{background:var(--gold-soft);border:1px solid var(--gold-band)}
+  }
+  .card-body{padding:16px 17px 18px}
+  p,.qa-a,.rules .tx{text-align:justify;text-align-last:left}
+
+  /* ── 홈 타일 ── */
+  .tile{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 12px 17px;
+    --tc:var(--ink);
+  }
+  .tile .ico-chip{background:var(--char);border:0;color:var(--gold);box-shadow:0 8px 16px -10px rgba(38,39,43,.55)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tile .ico-chip{background:var(--gold-soft);border:1px solid var(--gold-band)}
+  }
+  .t-fl{
+    display:inline-block;margin-top:13px;opacity:1;color:var(--gold-d);background:var(--gold-soft);
+    border:1px solid var(--gold-band);border-radius:99px;padding:1px 9px;font-weight:800;letter-spacing:.08em;
+  }
+  .t-nm{color:var(--ink);letter-spacing:-.03em}
+  .t-en{color:var(--gold-d);opacity:1}
+  body.big .tile{border-left:6px solid var(--gold)}
+  body.big .tile .t-fl{background:var(--gold-soft)}
+
+  /* ── 큰글씨 버튼 ── */
+  .bigcta,body.big .bigcta{background:var(--char);color:#fff;border-radius:18px;box-shadow:0 14px 26px -16px rgba(38,39,43,.7)}
+  .bigcta svg{color:var(--gold)}
+  .bigcta .bc-t span{opacity:.72}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .bigcta{background:var(--surface);border:1px solid var(--gold-band)}
+  }
+
+  /* ── 스마트 안내 ── */
+  .sm-search input{border:1.5px solid var(--line-2);border-radius:14px}
+  .sm-search input:focus{border-color:var(--gold)}
+  .sm-search button{background:var(--char);border-radius:14px;color:#fff}
+  .chip{border-color:var(--line-2)}
+  .chip[aria-pressed="true"]{background:var(--char);border-color:var(--char);color:#fff}
+  .sm-tile{background:#FBF8F2;border:1px solid var(--sand-2);border-radius:16px}
+  .sm-tile svg{color:var(--gold-d)}
+  .sm-tile b{color:var(--ink)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .sm-tile{background:var(--gx-soft);border-color:var(--gx-band)}
+    :root:not([data-theme="light"]) .sm-search button,
+    :root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16171A}
+  }
+
+  /* ── 바로가기 ── */
+  .link-main{background:#FBF8F2;border:1px solid var(--sand-2);border-left:5px solid var(--gold);border-radius:16px}
+  .link-main .lm-t em{color:var(--gold-d);opacity:1}
+  .link-main .lm-t b{color:var(--ink)}
+  .link-main .lm-ic{color:var(--gold-d);border-color:var(--sand-2)}
+  .lm-chips i{color:var(--ink-2);border-color:var(--sand-2)}
+  .link-main .lgo{color:var(--gold-d)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .link-main{background:var(--gx-soft);border-color:var(--gx-band);border-left-color:var(--gold)}
+  }
+
+  /* ── 접수 안내 ── */
+  .en-row{background:#FBF8F2;border:1px solid var(--sand-2);border-radius:14px}
+  .en-row.on{background:var(--gold-soft);border-color:var(--gold-band)}
+  .en-tag.re{background:var(--char);color:#fff}
+  .en-tag.nw{background:var(--gold-soft);color:var(--gold-d);box-shadow:inset 0 0 0 1px var(--gold-band)}
+  .en-tag.ex{background:var(--sand-2);color:var(--ink-2)}
+  .en-st.now{background:var(--gold);color:#26272B}
+  .en-st.soon{background:var(--surface);color:var(--gold-d);box-shadow:inset 0 0 0 1px var(--gold-band)}
+  .en-st.done{background:var(--sand-2);color:var(--ink-3)}
+  .en-row .en-st{font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;margin:0}
+  body.big .en-row .en-st{font-size:13.5px;padding:6px 12px}
+  .en-cta{background:var(--gold);color:#26272B;border-radius:14px;box-shadow:0 12px 22px -14px rgba(138,106,47,.8)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .en-row{background:var(--gx-soft);border-color:var(--gx-band)}
+    :root:not([data-theme="light"]) .en-tag.re{background:var(--ink);color:#16171A}
+  }
+
+  /* ── 정보 줄 · 이용시간 · 층별 ── */
+  .kv dt{background:var(--sand-2);color:var(--ink);border-radius:7px}
+  .hr,.fl-row,.rules li,.maps a,.sns a,.tel a,.links a{background:#FBF8F2;border-color:var(--sand-2);border-radius:13px}
+  .hr-t{color:var(--gold-d)}
+  .hr.off{background:var(--char)}
+  .hr.off .hr-t{color:var(--gold)}
+  .fl-b{background:var(--gold);color:#26272B;font-weight:800}
+  .fl-b.b1{background:var(--sand-3);color:var(--ink)}
+  .fl-row svg{color:var(--gold-d)}
+  .rules .n{background:var(--char);color:var(--gold)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .hr,
+    :root:not([data-theme="light"]) .fl-row,
+    :root:not([data-theme="light"]) .rules li,
+    :root:not([data-theme="light"]) .maps a,
+    :root:not([data-theme="light"]) .sns a,
+    :root:not([data-theme="light"]) .tel a,
+    :root:not([data-theme="light"]) .links a{background:var(--gx-soft);border-color:var(--gx-band)}
+    :root:not([data-theme="light"]) .hr.off{background:#0F1012}
+    :root:not([data-theme="light"]) .rules .n{background:var(--gold);color:#16171A}
+  }
+
+  /* ── 표 ── */
+  th{background:#FBF8F2;color:var(--ink);border-color:var(--sand-2)}
+  td{border-color:var(--sand-2)}
+  .scroll.fit::after{box-shadow:inset 0 0 0 1px var(--sand-2)}
+  .fitbtn{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:12px}
+  .fitbtn svg{color:var(--gold-d)}
+  .tt th.day,.tt2 th{background:var(--char);border-color:var(--char);color:#fff}
+  .tt th.wknd,.tt2 th.wk{background:#4A4B51}
+  .tt2 th.slot{background:var(--bg);color:var(--ink-2);border-color:var(--line)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) th{background:var(--gx-soft);border-color:var(--gx-band)}
+    :root:not([data-theme="light"]) td{border-color:var(--gx-band)}
+  }
+
+  /* ── 요일별 시간표 ── */
+  .sday button{border-radius:14px;border-color:var(--line-2)}
+  .sday button.on{background:var(--char);border-color:var(--char);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+  .sday button.on i{color:var(--gold)}
+  .sl{border-radius:14px;border-color:var(--sand-2)}
+  .sl.c-clean .sl-n b{color:var(--lg-clean-ink)}
+  .sl.c-clean .sl-t b,.sl.c-clean .sl-t span,.sl.c-clean .sl-n em{color:#CFCAC0}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .sday button.on{background:var(--gold);border-color:var(--gold);color:#16171A;box-shadow:none}
+    :root:not([data-theme="light"]) .sday button.on i{color:#16171A}
+  }
+
+  /* ── 안내 박스 · 주차 · 주소 ── */
+  .note{background:#FBF8F2;border-color:var(--sand-2);border-radius:14px}
+  .note strong{color:var(--gold-d)}
+  .note.warn{background:#FBF1EE;border-color:rgba(164,71,58,.35)}
+  .hl,.pct{background:var(--gold-soft);color:var(--gold-d)}
+  .box{border-color:var(--sand-2);border-radius:14px}
+  .pb-1{--pc:var(--char);--ps:#FBF8F2}
+  .pb-2{--pc:var(--gold-d);--ps:var(--gold-soft)}
+  .pb-3{--pc:#5E5F66;--ps:#F1EFEA}
+  .addr{background:#FBF8F2;border-color:var(--sand-2);border-radius:14px}
+  .addr-t{color:var(--ink)}
+  .addr-e{color:var(--gold-d)}
+  .maps a svg{color:var(--gold-d)}
+  .callbar{background:#FBF8F2;border-color:var(--sand-2);border-radius:14px}
+  .callbar .cb-ic,.tel a .ft-ic{background:var(--char);color:var(--gold)}
+  .callbar span,.tel a .ft-n{color:var(--ink)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .note,
+    :root:not([data-theme="light"]) .addr,
+    :root:not([data-theme="light"]) .callbar{background:var(--gx-soft);border-color:var(--gx-band)}
+    :root:not([data-theme="light"]) .note.warn{background:transparent;border-color:var(--alert)}
+    :root:not([data-theme="light"]) .pb-1{--pc:var(--ink);--ps:var(--gx-soft)}
+    :root:not([data-theme="light"]) .pb-3{--pc:#B8B5AE;--ps:var(--gx-soft)}
+    :root:not([data-theme="light"]) .callbar .cb-ic,
+    :root:not([data-theme="light"]) .tel a .ft-ic{background:var(--gold);color:#16171A}
+  }
+
+  /* ── SNS ── */
+  .sns .snsi,.sns .sn-blog,.sns .sn-video,.sns .sn-photo,.sns .sn-talk{--sc:var(--gold-d);--sc-b:var(--surface)}
+  .sns .snsi{border:1px solid var(--sand-2)}
+
+  /* ── 이용 현황 · 여석 · 운동 찾기 ── */
+  .lv0,.seat.s-ok{background:var(--sand-2);color:var(--ink-2)}
+  .lv1,.seat.s-warn{background:var(--gold-soft);color:var(--gold-d);box-shadow:inset 0 0 0 1px var(--gold-band)}
+  .lv2,.seat.s-full{background:var(--char);color:var(--gold)}
+  .us-row{border-radius:12px;border-color:var(--sand-2)}
+  .fd-card{border-radius:14px;border-color:var(--sand-2);border-left:4px solid var(--gold)}
+  .fd-card.fl-swim,.fd-card.fl-gx,.fd-card.fl-gym{--c:var(--gold)}
+  .fd-fl{background:var(--gold);color:#26272B}
+  .fd-sn{color:var(--gold-d)}
+  .qa{border-radius:14px;border-color:var(--sand-2)}
+  .sm-btn.tel{background:var(--char);border-color:var(--char);color:#fff}
+  .sh-btn.close{background:var(--char);border-color:var(--char);color:#fff}
+  .sh-bar{border-bottom-color:var(--sand-2)}
+  .en-st.on{background:var(--gold-soft);color:var(--gold-d)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .lv2,
+    :root:not([data-theme="light"]) .seat.s-full{background:var(--gold);color:#16171A}
+    :root:not([data-theme="light"]) .sm-btn.tel,
+    :root:not([data-theme="light"]) .sh-btn.close{background:var(--gold);border-color:var(--gold);color:#16171A}
+  }
+
+  /* ── 하단 고정 버튼 · 푸터 ── */
+  .totop,.bigtoggle{border-color:var(--sand-2)}
+  body.big .bigtoggle{background:var(--char);color:#fff;border-color:var(--char)}
+  footer.page{border-radius:20px}
+  .ft-h h2{color:var(--ink)}
+
+  /* ══ 스크롤 등장 효과 ══ */
+  html.rv .rv-i{opacity:0;transform:translateY(18px);
+    transition:opacity .6s ease, transform .7s cubic-bezier(.2,.75,.25,1)}
+  html.rv .rv-i.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ html.rv .rv-i{opacity:1;transform:none} }
+  /* ══════════ D-MSG 3.0 (2026.12) 펼침 구조 · 하단 메뉴 · 통일 스타일 ══════════ */
+  body{word-break:keep-all;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{padding:0 14px 104px}
+  body.big .wrap{padding-bottom:122px}
+  svg.ph{width:22px;height:22px;fill:currentColor;flex:none;stroke:none}
+  svg.ph [opacity="0.2"]{fill:var(--gold);opacity:.55}
+
+  /* 상단: 홈은 사진, 다른 탭은 얇은 제목띠 */
+  .hero{aspect-ratio:10/6.6}
+  .band{display:none}
+  body:not(.t-home) .hero{aspect-ratio:auto;height:92px;border-radius:20px}
+  body:not(.t-home) .hero-org,body:not(.t-home) .hero-in{display:none}
+  body:not(.t-home) .hero::after{background:linear-gradient(90deg,rgba(24,25,28,.96) 30%,rgba(24,25,28,.55)) !important}
+  body:not(.t-home) .band{display:flex;position:absolute;inset:0;z-index:2;align-items:center;gap:13px;padding:0 18px;color:#fff}
+  .band-b{min-width:46px;height:46px;border-radius:14px;background:var(--gold);color:#26272B;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+  .band b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  .band em{display:block;font-style:normal;font-size:12px;opacity:.75}
+
+  /* 하단 고정 메뉴 */
+  nav,body.big nav{position:fixed;left:50%;transform:translateX(-50%);top:auto;bottom:0;z-index:70;width:100%;max-width:520px;margin:0;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -10px 28px -20px rgba(0,0,0,.35)}
+  nav button,body.big nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;box-shadow:none;border-radius:14px;padding:5px 0;min-height:52px;font-size:11px;font-weight:700;color:var(--ink-3);line-height:1.2}
+  body.big nav button{font-size:13px}
+  nav button .ni{display:flex;width:48px;height:28px;border-radius:99px;align-items:center;justify-content:center;transition:background .2s}
+  nav button[aria-selected="true"],nav button[data-p][aria-selected="true"]{background:none;color:var(--ink);box-shadow:none;border:0}
+  nav button[aria-selected="true"] .ni{background:var(--char);color:#fff}
+  .totop{bottom:88px}
+  .bigtoggle{bottom:88px}
+  body.big .totop,body.big .bigtoggle{bottom:104px}
+
+  /* 바로가기 칩 */
+  .jump{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:12px -14px 2px;padding:2px 14px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump button{flex:none;font-family:var(--ff);font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:99px;padding:9px 15px;cursor:pointer}
+  body.big .jump button{font-size:16px;padding:12px 18px}
+
+  .grp{display:flex;align-items:center;gap:8px;margin:22px 4px 10px;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .grp::before{content:'';width:4px;height:13px;border-radius:3px;background:var(--gold)}
+  body.big .grp{font-size:17px}
+
+  /* 펼침 카드 */
+  .card.acc{margin:0 0 9px;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(38,39,43,.04);transition:border-color .2s,box-shadow .2s;scroll-margin-top:12px}
+  .card.acc.open{border-color:var(--gold-band);box-shadow:var(--shadow)}
+  .acc>.card-head{display:flex;align-items:center;gap:13px;padding:13px 14px;border:0;cursor:pointer;min-height:68px;user-select:none;-webkit-tap-highlight-color:transparent}
+  .acc>.card-head:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+  .acc .a-ic{width:42px;height:42px;border-radius:13px;background:var(--gold-soft);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+  .acc .a-tx{flex:1;min-width:0;text-align:left}
+  .acc .a-tx h2{margin:0;font-size:16px}
+  .acc .a-tx .hsub{margin-top:2px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acc .caret{width:30px;height:30px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--ink-2);transition:transform .3s,background .2s;flex:none}
+  .acc .caret svg{width:15px;height:15px}
+  .acc.open>.card-head .caret{transform:rotate(180deg);background:var(--char);color:#fff}
+  .acc-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.3,.7,.3,1)}
+  .acc-i{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .32s}
+  .acc.open>.acc-p{grid-template-rows:1fr}
+  .acc.open>.acc-p>.acc-i{visibility:visible}
+  .acc .card-body{border-top:1px solid var(--line);padding:15px 14px 8px}
+  .acc-close{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;border:0;background:none;font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink-3);padding:8px 0 13px;cursor:pointer}
+  .acc-close svg{width:13px;height:13px}
+  body.big .acc .a-tx h2{font-size:20px} body.big .acc .a-tx .hsub{font-size:14.5px;white-space:normal} body.big .acc-close{font-size:15px}
+
+  .tiles{display:none !important}
+  .src-hide{display:none !important}
+  .smart{margin-top:12px}
+  .smart .card-head .hic{background:var(--gold-soft);color:var(--ink);border:0}
+  .smart .hen{display:none}
+  .smart .sm-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .smart .sm-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 2px 10px;gap:6px;min-height:0}
+  .smart .sm-tile span{display:none}
+  .smart .sm-tile b{font-size:11.5px;line-height:1.3;margin:0}
+  .smart .sm-tile svg.ph{width:28px;height:28px;color:var(--ink);margin:0}
+  body.big .smart .sm-grid{grid-template-columns:1fr 1fr} body.big .smart .sm-tile b{font-size:15.5px}
+
+  /* 오늘 카드 */
+  .now{margin-top:12px;background:var(--char);color:#fff;border-radius:20px;padding:16px;box-shadow:0 18px 34px -24px rgba(38,39,43,.8)}
+  .now-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .now-h b{font-size:16px} .now-h span{font-size:12px;opacity:.65}
+  .now-l{font-size:11.5px;font-weight:800;color:var(--gold);margin:11px 2px 6px}
+  .now-i{display:flex;width:100%;align-items:center;gap:10px;text-align:left;font-family:var(--ff);color:#fff;background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:9px 11px;margin-bottom:5px;cursor:pointer}
+  .now-i i{font-style:normal;font-size:11px;font-weight:800;background:var(--gold);color:#26272B;border-radius:7px;padding:2px 6px;min-width:28px;text-align:center}
+  .now-i span{flex:1;min-width:0;font-size:13.5px;font-weight:600}
+  .now-i em{font-style:normal;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+  .now-more{font-size:12px;opacity:.65;margin:2px 4px}
+  .now-none{font-size:13px;opacity:.75;padding:4px 2px}
+  .now-foot{font-size:11px;opacity:.55;margin-top:8px}
+  .alert-b{display:flex;gap:11px;align-items:flex-start;margin-top:9px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 13px;font-size:13px}
+  .alert-b.on{background:var(--gold-soft);border-color:var(--gold-band)}
+  .alert-b b{display:block;font-size:13.5px} .alert-b p{margin:2px 0 0;color:var(--ink-2);font-size:12.5px;text-align:left}
+  .alert-b a{color:var(--gold-d);font-weight:700}
+  body.big .now-i span{font-size:16px} body.big .now-i em,body.big .now-more,body.big .now-none,body.big .alert-b b{font-size:15px}
+  .strip{display:flex;gap:10px;align-items:center;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--alert);border-radius:14px;padding:11px 13px;font-size:13px;font-weight:600;text-align:left}
+  .strip svg.ph{color:var(--alert)} .strip svg.ph [opacity="0.2"]{fill:var(--alert);opacity:.2}
+  body.big .strip{font-size:16px}
+
+  /* 달력 */
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:15px}
+  .cal-h button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
+  .cal-h button:disabled{opacity:.3}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal i{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-3);padding:2px 0}
+  .cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:13px;font-weight:600;background:var(--sand);font-variant-numeric:tabular-nums}
+  .cal span.e{background:none}
+  .cal span.x{background:var(--char);color:var(--gold);font-weight:800}
+  .cal span.t{box-shadow:0 0 0 2px var(--gold)}
+  .cal-list{margin:12px 0 4px;padding:0;list-style:none}
+  .cal-list li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 2px;font-size:13px}
+  .cal-list b{color:var(--gold-d)}
+  body.big .cal span{font-size:17px} body.big .cal-list li{font-size:16px}
+
+  /* 자유수영 */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sand);border-radius:14px;padding:4px;margin:4px 0 11px}
+  .seg button{border:0;background:none;border-radius:11px;font-family:var(--ff);font-weight:700;font-size:13.5px;color:var(--ink-3);padding:9px 0;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 6px -3px rgba(0,0,0,.3)}
+  .fs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .fs-t{border-radius:12px;padding:9px 4px;text-align:center;background:var(--gold-soft);border:1px solid var(--gold-band)}
+  .fs-t b{display:block;font-size:14px;font-variant-numeric:tabular-nums} .fs-t em{font-style:normal;font-size:11px;color:var(--gold-d);font-weight:700}
+  .fs-t.off{background:repeating-linear-gradient(135deg,var(--sand) 0 6px,transparent 6px 12px);border-color:var(--line)}
+  .fs-t.off b,.fs-t.off em{color:var(--ink-3)}
+  .fs-s{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gold-soft);border:1px solid var(--gold-band);border-radius:14px;padding:12px 13px;margin-bottom:7px}
+  .fs-s b{font-size:19px;font-variant-numeric:tabular-nums} .fs-s em{display:block;font-style:normal;font-size:12px;color:var(--gold-d);font-weight:700}
+  .fs-s span{font-size:12px;color:var(--ink-2);text-align:right}
+  .fs-warn{font-size:12.5px;color:var(--alert);font-weight:600;margin:4px 2px}
+  body.big .fs-grid{grid-template-columns:1fr 1fr} body.big .fs-t b{font-size:18px}
+  .fs-src+.fitbtn{display:none}
+
+  /* 주차 · 층별 */
+  .park{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+  .pk{border-radius:16px;background:var(--sand);padding:13px 10px;text-align:center}
+  .pk b{display:block;font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+  .pk b small{font-size:14px;font-weight:800}
+  .pk span{font-size:12px;color:var(--ink-2)}
+  .pk.hi{background:var(--char);color:#fff} .pk.hi b{color:var(--gold)} .pk.hi span{color:#d9d6d0}
+  body.big .pk span{font-size:15px}
+  .bld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .bld .roof{height:14px;margin:0 22px -2px;background:var(--char);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+  .bld button,.bld div.lv{display:flex;align-items:center;gap:12px;border:1px solid var(--line-2);background:var(--surface);border-radius:12px;padding:11px 12px;font-family:var(--ff);color:var(--ink);text-align:left}
+  .bld button{cursor:pointer}
+  .bld .lv>i{font-style:normal;font-weight:900;font-size:13px;min-width:44px;color:var(--gold-d)}
+  .bld .lv b{flex:1;font-size:14px}
+  .bld .ground{height:3px;background:var(--gold);border-radius:3px;margin:3px 0}
+  .bld .under{background:var(--sand);border-style:dashed}
+  body.big .bld .lv b{font-size:17px}
+
+  /* 글 정렬: 좁은 칸은 왼쪽 */
+  .rules .tx,.kv dd,.acc .note,.note{text-align:left}
+  .rules .tx strong{display:block}
+  section{gap:9px}
+  section .card.acc{margin:0}
+  .grp{margin:13px 4px 1px}
+  .now,.alert-b{margin-top:0}
+  footer.page{padding:14px 12px 12px;border-radius:18px;box-shadow:none}
+  footer.page .ft-h{display:none}
+  footer.page .tel{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0}
+  footer.page .tel a{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;padding:9px;margin:0;font-size:11.5px;color:var(--ink-3)}
+  footer.page .tel a .ft-ic{grid-row:span 2;width:30px;height:30px}
+  footer.page .tel a .ft-ic svg.ph{width:16px;height:16px}
+  footer.page .tel a .ft-n{grid-column:2;margin:0;font-size:12.5px;font-weight:800;white-space:nowrap;text-align:left;justify-self:start}
+  body.big footer.page .tel{grid-template-columns:1fr}
+  body.big footer.page .tel a{font-size:15px} body.big footer.page .tel a .ft-n{font-size:18px}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) nav button[aria-selected="true"]{background:none;color:var(--ink)}
+    :root:not([data-theme="light"]) nav button[aria-selected="true"] .ni{background:var(--gold);color:#16171A}
+    :root:not([data-theme="light"]) nav button[aria-selected="true"] .ni svg.ph [opacity="0.2"]{fill:#16171A;opacity:.18}
+  }
+
+  /* ══ D-MSG 4.0: 강좌 · 잔여석 ══ */
+  .seatsum,.cs-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+  .seatsum h2{font-size:17px;margin:0 0 2px} .seatsum p,.cs-asof{font-size:12px;color:var(--ink-3);margin:0 0 12px;line-height:1.5} p.cs-asof{margin-top:12px}
+  .ss-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ss-g button{border:0;border-radius:14px;background:var(--sand-2);color:var(--ink);padding:12px 4px;font:inherit;font-size:12px;font-weight:700;text-align:center;cursor:pointer}
+  .ss-g b{display:block;font-size:22px;line-height:1.25} .ss-g em{display:block;font-style:normal;font-size:11px;color:var(--ink-3);font-weight:600}
+  .cs-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
+  .cs-chips button,.cs-open{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:99px;font:inherit;font-size:13px;font-weight:700;padding:9px 0;cursor:pointer}
+  .cs-chips button[aria-pressed="true"],.cs-open[aria-pressed="true"]{background:var(--char);color:#fff;border-color:var(--char)}
+  .cs-tools{display:flex;gap:6px;margin:0 0 12px} .cs-tools input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:9px 14px}
+  .cs-open{padding:9px 13px;white-space:nowrap}
+  .cs-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:0 0 10px;overflow:hidden}
+  .cs-head{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:13px 14px;cursor:pointer}
+  .cs-fl{flex:none;font-size:11px;font-weight:800;background:var(--sand-2);border-radius:8px;padding:4px 7px}
+  .cs-head .nm{flex:1;min-width:0;font-size:15px;font-weight:700} .cs-head .nm em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+  .cs-more{display:none;border-top:1px solid var(--line);padding:4px 14px 14px} .cs-item.open .cs-more{display:block}
+  .cs-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+  .cs-row small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+  .cs-info{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:10px 0}
+  .cs-act{display:grid;grid-template-columns:1fr 1fr;gap:8px} .cs-act a{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:11px 0;font-size:13px;font-weight:700;background:var(--sand-2);color:var(--ink)} .cs-act a.go{background:var(--char);color:#fff}
+  .sb{font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+  .sb.ok{background:var(--gold-soft);color:var(--gold-d)} .sb.warn{background:var(--gold);color:#16171A} .sb.full{background:var(--sand-2);color:var(--ink-3);text-decoration:line-through} .sb.na{background:var(--sand-2);color:var(--ink-3)}
+  .cs-sample{background:#FBE9E7;color:#8C2F24;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;margin:0 0 10px;text-align:center}
+  body.big .cs-head .nm,body.big .cs-row{font-size:17px}
+
+  /* ══ 수영장 매너 ══ */
+  .mn-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--char);color:#fff;font:inherit;padding:14px 16px;margin:12px 0 4px;cursor:pointer}
+  .mn-btn>span:nth-child(2){flex:1} .mn-btn b{display:block;font-size:16px} .mn-btn em{display:block;font-style:normal;font-size:12px;opacity:.75}
+  .mn-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--gold-soft);color:var(--ink);display:flex;align-items:center;justify-content:center} .mn-ic svg.ph{width:24px;height:24px}
+  .mn-btn .mn-ic{color:#26272B;background:#F1E6CF}
+  .mn-lead{font-size:13.5px;color:var(--ink-2);margin:0 0 6px;word-break:keep-all}
+  .mn-g{font-size:13px;font-weight:800;color:var(--gold-d);margin:16px 0 8px}
+  .mn-i{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 8px;background:var(--surface)}
+  .mn-i>div>b{display:block;font-size:15px;line-height:1.4;word-break:keep-all} .mn-i>div>b i{font-style:normal;color:var(--gold-d);margin-right:6px}
+  .mn-i p{margin:3px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all;text-wrap:pretty;text-align:left} .mn-i p b{display:inline;color:var(--ink)}
+  .mn-warn{display:block;margin-top:6px;padding:7px 9px;border-radius:9px;background:#FBE9E7;color:#8C2F24;font-weight:700}
+  .mn-end{margin:14px 0 10px;padding:14px;border-radius:14px;background:var(--char);color:#fff;text-align:center;font-weight:700;line-height:1.6}
+  .mn-sign{text-align:center!important;font-size:12px;color:var(--ink-3);margin:0}
+  body.big .mn-i>div>b{font-size:18px} body.big .mn-i p{font-size:16px}
+
+  /* ══ 수강료 계산기 ══ */
+  #calc .fd-t{font-weight:800;font-size:14px;margin:14px 0 8px} #calc .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .cc-sel{width:100%;margin-top:8px;font:inherit;font-size:15px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+  .cc-dc button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;padding:11px 14px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;word-break:keep-all}
+  .cc-dc button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold-band)} .cc-dc b{color:var(--gold-d);white-space:nowrap}
+  .cc-res{margin:14px 0 10px;padding:16px;border-radius:16px;background:#26272B;color:#fff;text-align:center}
+  .cc-res span{font-size:12.5px;opacity:.75} .cc-res>b{display:block;font-size:32px;line-height:1.4} .cc-res em{display:block;font-style:normal;font-size:12.5px;line-height:1.7;opacity:.85}
+  .cc-res button,.cc-go,.cc-from{display:block;width:100%;font:inherit;font-size:13.5px;font-weight:800;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:11px 0;cursor:pointer}
+  .cc-res button{margin-top:12px;background:#C9A567;color:#16171A} .cc-go{background:var(--sand-2);color:var(--ink)} .cc-from{background:var(--gold-soft);color:var(--ink);margin:0 0 8px}
+  .cc-cart{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:0 0 10px;background:var(--surface)}
+  .cc-cart div{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700} .cc-cart span{flex:1} .cc-cart small{display:block;font-size:11.5px;color:var(--ink-3)}
+  .cc-cart button{border:0;background:none;font-size:18px;color:var(--ink-3);cursor:pointer} .cc-cart p{display:flex;justify-content:space-between;margin:10px 0;font-weight:800;text-align:left}
+
+  /* ══ 강사 정보 ══ */
+  #tc-q{margin:4px 0 12px} #tc-chips{display:flex;gap:6px;margin:6px 0}
+  .tc-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:0 0 8px}
+  .tc-card summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none} .tc-card summary::-webkit-details-marker{display:none}
+  .tc-card summary::after{content:'＋';margin-left:auto;color:var(--ink-3)} .tc-card[open] summary::after{content:'－'}
+  .tc-av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold-soft);color:var(--gold-d);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .tc-card b{display:block;font-size:15px} .tc-card summary em{display:block;font-style:normal;font-size:12px;color:var(--ink-3);word-break:keep-all}
+  .tc-body{border-top:1px solid var(--line);padding:2px 14px}
+  .tc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;line-height:1.6} .tc-row:last-child{border-bottom:0}
+  .tc-row small{color:var(--gold-d);margin-right:6px} .tc-row em{font-style:normal;font-size:12px;white-space:nowrap;color:var(--gold-d)}
+  .pi-tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  .pi-tb th,.pi-tb td{border:1px solid var(--line);padding:8px 6px;text-align:center!important;vertical-align:middle;word-break:keep-all;line-height:1.55}
+  .pi-tb th{width:66px;background:var(--gold-soft);color:var(--gold-d);font-weight:800}
+  .pi-tb td{font-weight:600}
+  body.big .pi-tb{font-size:16px}
+  .pi-more{margin:0 0 12px}
+  .pi-more>summary{justify-content:center;gap:6px;border:1px solid var(--line-2);border-radius:99px;padding:11px;font-weight:800;font-size:14px;color:var(--gold-d)}
+  .pi-more>summary::after{margin-left:0!important}
+  .pi-v h4{margin:14px 0 0;padding:7px 10px;border-radius:10px;background:var(--gold-soft);color:var(--gold-d);font-size:13px;text-align:center}
+  .pi-s{padding:11px 0;border-bottom:1px solid var(--line)} .pi-s:last-child{border-bottom:0}
+  .pi-s b{display:block;font-size:13.5px;margin-bottom:5px} .pi-s b::before{content:'●';color:var(--gold-d);font-size:8px;vertical-align:2px;margin-right:6px}
+  .pi-s ul{list-style:none;margin:0;padding:0}
+  .pi-s li,.pi-s p{margin:0;font-size:13.5px;font-weight:500;line-height:1.7;word-break:keep-all;text-align:left}
+  .pi-s li{position:relative;padding-left:12px} .pi-s li::before{content:'·';position:absolute;left:2px;font-weight:800}
+  .pi-s p{padding-left:12px}
+  body.big .pi-s li,body.big .pi-s p{font-size:16px}
+  .cs-detail{width:100%;margin:10px 0 0;font-family:var(--ff);font-size:13.5px;font-weight:800;color:var(--gold-d);background:var(--surface);border:1px solid var(--line-2);border-radius:99px;padding:11px;cursor:pointer}
+  .pi-cm{margin:12px 0 0;padding:12px 14px 12px 28px;border:1px solid var(--line);border-radius:14px;font-size:12.5px;line-height:1.7;word-break:keep-all}
+  .tc-line{margin:10px 0 0;font-size:14px;text-align:center!important}
+
+  .rt-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px} .rt-act a{display:block;text-align:center!important;text-decoration:none;border-radius:12px;padding:11px 0;font-size:13.5px;font-weight:800;background:var(--sand-2);color:var(--ink)} .rt-act a.go{background:#26272B;color:#fff}
 </style>
 
 <div class="wrap">
@@ -1081,15 +1667,19 @@
   <header class="page">
     <div class="hero">
       <div class="hero-img" role="img" aria-label="도봉동 실내스포츠센터 전경"></div>
+      <div class="hero-org"><img id="hero-ci" alt="">도봉구시설관리공단<i>도봉동 실내스포츠센터</i></div>
       <div class="hero-in">
-        <span class="hero-en">D-MSG · Dobong Mobile Smart Guide</span>
-        <span class="hero-name">도봉동 실내스포츠센터</span>
+        <span class="hero-mark" aria-label="D-MSG">D<i>-</i>MSG</span>
+        <span class="hero-en">Dobong Mobile Smart Guide</span>
+        <span class="hero-name">도봉 모바일 스마트 가이드</span>
+        <span class="hero-today" id="hero-today"></span>
       </div>
     </div>
   </header>
 
   <nav role="tablist" aria-label="시설 안내">
     <button role="tab" data-p="home" aria-selected="true">홈</button>
+    <button role="tab" data-p="course" aria-selected="false">강좌<br>잔여석</button>
     <button role="tab" data-p="info" aria-selected="false">이용<br>안내</button>
     <button role="tab" data-p="swim" aria-selected="false">1F<br>수영</button>
     <button role="tab" data-p="gx" aria-selected="false">2F<br>GX·헬스</button>
@@ -1150,9 +1740,9 @@
         </form>
         <div class="chips" id="home-pop"><button type="button" class="chip" data-p="주차 무료 시간">주차 무료 시간</button><button type="button" class="chip" data-p="휴관일">휴관일</button><button type="button" class="chip" data-p="환불">환불</button><button type="button" class="chip" data-p="자유수영 시간">자유수영 시간</button><button type="button" class="chip" data-p="헬스장 요금">헬스장 요금</button><button type="button" class="chip" data-p="샤워장">샤워장</button></div>
         <div class="sm-grid">
+          <button class="sm-tile" type="button" data-goto="course"><svg viewBox="0 0 24 24"></svg><b>강좌 ·<br>잔여석</b><span>남은 자리와 시간 확인</span></button>
           <button class="sm-tile" data-smart="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><b>나에게 맞는<br>운동 찾기</b><span>대상·시간·목적으로 강좌 고르기</span></button>
           <button class="sm-tile" data-smart="faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.6.9c0 1.6-2.2 1.9-2.2 3"/><path d="M12 15.6v.01"/></svg><b>자주 묻는<br>질문</b><span>주차·환불·휴관 등 바로 답변</span></button>
-          <button class="sm-tile" data-smart="usage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16.5v-5M12 16.5V7M17 16.5v-3"/></svg><b>이용 현황</b><span>시간대별 이용 정도 · 강좌 여석</span></button>
           <button class="sm-tile" data-smart="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>쉬운 말 ·<br>English</b><span>읽어주기(음성) 지원</span></button>
         </div>
         <div class="sm-ai" id="smart-ai"></div>
@@ -1337,6 +1927,8 @@
   <!-- ══════════ 수영 ══════════ -->
   <section id="swim" hidden>
 
+    <button type="button" class="mn-btn" data-smart="manner"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,168v40c-24,0-24,16-48,16s-24-16-48-16-24,16-48,16-24-16-48-16V168c24,0,24,16,48,16s24-16,48-16,24,16,48,16S200,168,224,168Z" opacity="0.2"/><path d="M88,149.39a8,8,0,0,0,8-8V128h64v15.29a8,8,0,0,0,16,0V32a8,8,0,0,0-16,0V48H96V32a8,8,0,0,0-16,0V141.39A8,8,0,0,0,88,149.39ZM96,112V96h64v16Zm64-48V80H96V64ZM24,168a8,8,0,0,1,8-8c14.42,0,22.19,5.18,28.44,9.34C66,173.06,70.42,176,80,176s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34a8,8,0,0,1,0,16c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,178.94,137.57,176,128,176s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,178.94,41.58,176,32,176A8,8,0,0,1,24,168Zm208,40a8,8,0,0,1-8,8c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,218.94,137.57,216,128,216s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,218.94,41.58,216,32,216a8,8,0,0,1,0-16c14.42,0,22.19,5.18,28.44,9.34C66,213.06,70.42,216,80,216s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34A8,8,0,0,1,232,208Z"/></svg></span><span><b>수영장 매너</b><em>강습 · 자유수영 이용 시 12가지 · 눌러서 보기</em></span><span aria-hidden="true">›</span></button>
+
     <div class="card">
       <div class="card-head">
         <span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16.5" cy="6" r="2"/><path d="M4.5 12l4.6-3.4 3 2.4 3.6-2"/><path d="M2.5 16c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.5 1.3 3 1.3"/><path d="M2.5 20c1.6 0 1.6-1.3 3.2-1.3s1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.6 1.3 3.2 1.3 1.6-1.3 3.2-1.3 1.5 1.3 3 1.3"/></svg></span>
@@ -1403,6 +1995,7 @@
           중급 이상 강습반 <strong>오리발 사용일은 월·화</strong>입니다.<br>
           어린이 수영교실 16시 수업은 상급반만 오리발을 사용합니다.
         </div>
+        <div class="note"><b>어린이수영 학년별 등록 기준 (2027년)</b><br>예비 초1: 1월부터 16시(저학년)<br>예비 초4: 1월부터 17시(고학년), 16시는 2월까지<br>예비 중1: 1월부터 성인수영(새벽·오전·저녁), 17시는 2월까지</div>
       </div>
     </div>
 
@@ -1513,6 +2106,10 @@
   <!-- ══════════ 2층 GX·헬스 ══════════ -->
   <section id="gx" hidden>
 
+    <button type="button" class="mn-btn" data-smart="prog"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span><span><b>프로그램 정보</b><em>GX · 체육관 강좌소개 · 내용 · 준비물</em></span><span aria-hidden="true">›</span></button>
+
+    <button type="button" class="mn-btn" data-smart="teacher"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,80v96H104a32,32,0,1,0-32-32H64V80Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg></span><span><b>강사 정보</b><em>GX · 체육관 강사별 담당 프로그램과 시간</em></span><span aria-hidden="true">›</span></button>
+
     <div class="card">
       <div class="card-head">
         <span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2"/><path d="M4.5 9.4l7.5-1 7.5 1"/><path d="M12 8.4v5.2"/><path d="M12 13.6l-3.8 6.9M12 13.6l3.8 6.9"/></svg></span>
@@ -1610,6 +2207,10 @@
   <!-- ══════════ 3층 실내체육관 ══════════ -->
   <section id="gym" hidden>
 
+    <button type="button" class="mn-btn" data-smart="prog"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span><span><b>프로그램 정보</b><em>GX · 체육관 강좌소개 · 내용 · 준비물</em></span><span aria-hidden="true">›</span></button>
+
+    <button type="button" class="mn-btn" data-smart="teacher"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,80v96H104a32,32,0,1,0-32-32H64V80Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg></span><span><b>강사 정보</b><em>GX · 체육관 강사별 담당 프로그램과 시간</em></span><span aria-hidden="true">›</span></button>
+
     <div class="card">
       <div class="card-head">
         <span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.7 5.7c2.5 2.5 2.5 10.1 0 12.6M18.3 5.7c-2.5 2.5-2.5 10.1 0 12.6"/></svg></span>
@@ -1696,10 +2297,42 @@
       </div>
     </div>
 
+    <div class="card">
+      <div class="card-head"><div><div class="hen">Rental</div><h2>대관 안내</h2><div class="hsub">토 · 일 13:00~15:00</div></div></div>
+      <div class="card-body">
+        <div class="scroll">
+          <table class="t-time">
+            <thead><tr><th>요일</th><th>대관 시간</th><th>대상</th></tr></thead>
+            <tbody>
+              <tr><td class="name">토</td><td class="num">13:00~15:00</td><td>사전 예약 단체</td></tr>
+              <tr><td class="name">일 (2·4주)</td><td class="num">13:00~15:00</td><td>사전 예약 단체</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl style="margin:14px 0 0">
+          <div class="kv"><dt>신청</dt><dd>공단 온라인 예약시스템의 시설예약 메뉴</dd></div>
+          <div class="kv"><dt>사용료</dt><dd>전화 문의</dd></div>
+          <div class="kv"><dt>문의</dt><dd>02-901-5178</dd></div>
+        </dl>
+        <div class="note warn">실내체육관에는 탈의실과 샤워장이 없으며, 운영수칙 미준수 시 퇴실 조치될 수 있습니다.</div>
+        <div class="rt-act"><a href="tel:029015178">전화 문의</a><a class="go" href="https://yeyak.dobongsiseol.or.kr/" target="_blank" rel="noopener">예약시스템 열기</a></div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ══════════ 이용안내 ══════════ -->
+  <section id="course" hidden>
+
+    <button type="button" class="mn-btn" data-smart="calc"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,64v48H80V64Z" opacity="0.2"/><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"/></svg></span><span><b>수강료 계산기</b><em>프로그램과 할인 항목을 고르면 예상 금액 확인</em></span><span aria-hidden="true">›</span></button>
+
+    <button type="button" class="mn-btn" data-smart="prog"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z" opacity="0.2"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span><span><b>프로그램 정보</b><em>GX · 체육관 강좌소개 · 내용 · 준비물</em></span><span aria-hidden="true">›</span></button>
+
+    <button type="button" class="mn-btn" data-smart="teacher"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,80v96H104a32,32,0,1,0-32-32H64V80Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg></span><span><b>강사 정보</b><em>GX · 체육관 강사별 담당 프로그램과 시간</em></span><span aria-hidden="true">›</span></button><div id="cs-body"></div></section>
+
   <section id="info" hidden>
+
+    <button type="button" class="mn-btn" data-smart="calc"><span class="mn-ic"><svg class="ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,64v48H80V64Z" opacity="0.2"/><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"/></svg></span><span><b>수강료 계산기</b><em>프로그램과 할인 항목을 고르면 예상 금액 확인</em></span><span aria-hidden="true">›</span></button>
 
     <div class="card ac-amber">
       <div class="card-head">
@@ -1974,7 +2607,7 @@
 
 
     var tabs = document.querySelectorAll('nav button');
-    var keys = ['home','info','swim','gx','gym'];
+    var keys = ['home','course','info','swim','gx','gym'];
 
     /* ── 큰글씨 모드 ── */
     var bigOn = false;
@@ -2188,20 +2821,31 @@
           {d:[6,0], t:'13:00~15:00', n:'대관', w:'사전 예약 단체', c:'rent'},
           {d:[2], t:'15:30~16:50', n:'농구교실', w:'초2~6학년 · 이병무', c:'bball'},
           {d:[6,0], t:'15:00~17:00', n:'배드민턴 일일입장', w:'2시간 · 현장 이용', c:'bad'},
-          {d:[1,3], t:'16:00~16:50', n:'어린이 배드민턴 초급', w:'이승환', c:'bad'},
+          {d:[1,3], t:'16:00~16:50', n:'어린이 배드민턴 초급', w:'김영진', c:'bad'},
           {d:[5], t:'16:30~17:50', n:'농구교실', w:'초3~중등 · 이병무', c:'bball'},
-          {d:[1,3], t:'17:00~17:50', n:'어린이 배드민턴 중급', w:'이승환', c:'bad'},
+          {d:[1,3], t:'17:00~17:50', n:'어린이 배드민턴 중급', w:'김영진', c:'bad'},
           {d:[2], t:'17:00~17:50', n:'저학년 실내풋살', w:'공지성', c:'futsal'},
           {d:[4], t:'17:00~19:00', n:'농구 일일입장', w:'2시간 · 현장 이용', c:'bball'},
-          {d:[1,3], t:'18:00~18:50', n:'어린이·청소년 배드민턴 고급', w:'이승환', c:'bad'},
+          {d:[1,3], t:'18:00~18:50', n:'어린이·청소년 배드민턴 고급', w:'김영진', c:'bad'},
           {d:[2], t:'18:00~18:50', n:'고학년 실내풋살', w:'공지성', c:'futsal'},
-          {d:[1,3,5], t:'19:00~20:20', n:'탁구 저녁 1반', w:'조휘광', c:'ttc'},
+          {d:[1,3,5], t:'19:00~20:20', n:'탁구 저녁 1반', w:'김경식', c:'ttc'},
           {d:[2], t:'19:00~21:00', n:'농구 일일입장', w:'2시간 · 현장 이용', c:'bball'},
           {d:[4], t:'19:00~21:00', n:'배드민턴 일일입장', w:'2시간 · 현장 이용', c:'bad'},
-          {d:[1,3,5], t:'20:30~21:50', n:'탁구 저녁 2반', w:'조휘광', c:'ttc'}
+          {d:[1,3,5], t:'20:30~21:50', n:'탁구 저녁 2반', w:'김경식', c:'ttc'}
         ]}
     };
     var DN = ['일','월','화','수','목','금','토'];
+    window.__teacher = function(p){
+      var S = SCHED[p.tab]; if(!S || p.free) return '';
+      var out = [];
+      S.list.forEach(function(x){
+        if(x.c === 'clean' || x.c === 'rent' || x.w === '자유 연습' || x.t.slice(0,5) !== p.t.slice(0,5)) return;
+        if(!x.d.some(function(d){ return p.dd.indexOf(d) > -1; })) return;
+        var n = x.w.split(' · ').pop();
+        if(out.indexOf(n) < 0) out.push(n);
+      });
+      return out.join(', ');
+    };
     var schedSel = {};
     function schedItems(S, d){
       return S.list.filter(function(x){ return x.d.indexOf(d) > -1; })
@@ -2264,9 +2908,15 @@
       var CFG = { reviewed: false, basis: '2026.10.19', kakao: 'https://pf.kakao.com/_xmWxeMd',
                   site: 'https://www.dobongsiseol.or.kr/index_msport.html' };
       var PROGRAMS = [{"fl":"1F","tab":"swim","n":"새벽 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"06:00~06:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"새벽 수영교실 B반","d":"화·목","dd":[2,4],"t":"06:00~06:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"새벽 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"07:00~07:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"새벽 수영교실 B반","d":"화·목","dd":[2,4],"t":"07:00~07:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"오전 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"09:00~09:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"오전 수영교실 B반","d":"화·목","dd":[2,4],"t":"09:00~09:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"오전 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"10:00~10:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"오전 수영교실 B반","d":"화·목","dd":[2,4],"t":"10:00~10:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"오전 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"11:00~11:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 A반","d":"월·수·금","dd":[1,3,5],"t":"08:00~08:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"48,400원","어르신":"35,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 B반","d":"화·목","dd":[2,4],"t":"08:00~08:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 B반","d":"화·목","dd":[2,4],"t":"11:00~11:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 A반","d":"월·수·금","dd":[1,3,5],"t":"12:00~12:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"48,400원","어르신":"35,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 B반","d":"화·목","dd":[2,4],"t":"12:00~12:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 A반","d":"월·수·금","dd":[1,3,5],"t":"14:00~14:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"48,400원","어르신":"35,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 B반","d":"화·목","dd":[2,4],"t":"14:00~14:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 A반","d":"월·수·금","dd":[1,3,5],"t":"15:00~15:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"48,400원","어르신":"35,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 A반","d":"월·수·금","dd":[1,3,5],"t":"18:00~18:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"48,400원","어르신":"35,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 B반","d":"화·목","dd":[2,4],"t":"18:00~18:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"아쿠아로빅 C반","d":"월·수","dd":[1,3],"t":"19:00~19:50","tl":"성인","tg":["성인","어르신"],"fee":{},"unit":"월","p":["health","weight"],"tel":"029015117","feeNote":"수강료는 수영 문의"},{"fl":"1F","tab":"swim","n":"아쿠아 수중체조 B반","d":"화·목","dd":[2,4],"t":"15:00~15:50","tl":"성인","tg":["성인","어르신"],"fee":{"성인":"32,300원","어르신":"24,000원"},"unit":"월","p":["health"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"어린이 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"16:00~16:50","tl":"초등 1~3학년","tg":["어린이"],"fee":{"어린이":"30,000원"},"unit":"월","p":["swim","health"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"어린이 수영교실 B반","d":"화·목","dd":[2,4],"t":"16:00~16:50","tl":"초등 1~3학년","tg":["어린이"],"fee":{"어린이":"20,000원"},"unit":"월","p":["swim","health"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"어린이 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"17:00~17:50","tl":"초등 4~6학년","tg":["어린이"],"fee":{"어린이":"30,000원"},"unit":"월","p":["swim","health"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"어린이 수영교실 B반","d":"화·목","dd":[2,4],"t":"17:00~17:50","tl":"초등 4~6학년","tg":["어린이"],"fee":{"어린이":"20,000원"},"unit":"월","p":["swim","health"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"저녁 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"20:00~20:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"저녁 수영교실 B반","d":"화·목","dd":[2,4],"t":"20:00~20:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"저녁 수영교실 A반","d":"월·수·금","dd":[1,3,5],"t":"21:00~21:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"48,400원","청소년":"34,000원","어르신":"35,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"저녁 수영교실 B반","d":"화·목","dd":[2,4],"t":"21:00~21:50","tl":"성인 · 중·고생","tg":["성인","청소년","어르신"],"fee":{"성인":"32,300원","청소년":"22,700원","어르신":"24,000원"},"unit":"월","p":["swim","health","weight"],"tel":"029015117"},{"fl":"1F","tab":"swim","n":"자유수영(평일 낮)","d":"월~목","dd":[1,2,3,4],"t":"13:00~13:50","tl":"누구나 · 50명","tg":["성인","청소년","어린이","어르신"],"fee":{"성인":"4,000원","청소년":"2,800원","어르신":"2,800원","어린이":"2,500원"},"unit":"1회","p":["swim","health"],"tel":"029015117","free":1},{"fl":"1F","tab":"swim","n":"자유수영(평일 저녁)","d":"화·목·금","dd":[2,4,5],"t":"19:00~19:50","tl":"누구나 · 45명","tg":["성인","청소년","어린이","어르신"],"fee":{"성인":"4,000원","청소년":"2,800원","어르신":"2,800원","어린이":"2,500원"},"unit":"1회","p":["swim","health"],"tel":"029015117","free":1},{"fl":"1F","tab":"swim","n":"자유수영(토요일)","d":"토","dd":[6],"t":"06:00~16:50 중 시간제","tl":"누구나 · 회당 50명","tg":["성인","청소년","어린이","어르신"],"fee":{"성인":"5,200원","청소년":"3,600원","어린이":"3,300원","어르신":"3,640원"},"unit":"1시간","p":["swim","health"],"tel":"029015117","free":1},{"fl":"1F","tab":"swim","n":"자유수영(일요일 2·4주)","d":"일","dd":[0],"t":"09:00~16:50 중 시간제","tl":"누구나 · 회당 50명","tg":["성인","청소년","어린이","어르신"],"fee":{"성인":"5,200원","청소년":"3,600원","어린이":"3,300원","어르신":"3,640원"},"unit":"1시간","p":["swim","health"],"tel":"029015117","free":1},{"fl":"2F","tab":"gx","n":"새벽요가","d":"월·수·금","dd":[1,3,5],"t":"06:00~06:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"새벽요가","d":"월·수·금","dd":[1,3,5],"t":"07:00~07:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"새벽요가","d":"화·목","dd":[2,4],"t":"06:00~06:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"새벽요가","d":"화·목","dd":[2,4],"t":"07:00~07:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"다이어트요가","d":"월·수·금","dd":[1,3,5],"t":"11:00~11:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["weight","health"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"힐링요가","d":"화·목","dd":[2,4],"t":"11:00~11:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"밸런스요가","d":"월·수·금","dd":[1,3,5],"t":"17:00~17:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"바른자세요가","d":"월·수·금","dd":[1,3,5],"t":"18:00~18:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"저녁요가 A","d":"월·수·금","dd":[1,3,5],"t":"19:00~19:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"저녁요가 B","d":"월·수·금","dd":[1,3,5],"t":"20:00~20:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"소도구 필라테스","d":"토","dd":[6],"t":"08:00~08:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"36,300원"},"unit":"월","p":["posture","weight"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"주말요가","d":"토","dd":[6],"t":"09:00~09:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"36,300원"},"unit":"월","p":["health","posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"SNPE 바른자세운동","d":"월·수·금","dd":[1,3,5],"t":"09:00~09:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"SNPE 바른자세운동","d":"월·수·금","dd":[1,3,5],"t":"10:00~10:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["posture"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"폼롤러 & 스트레칭","d":"화·목","dd":[2,4],"t":"10:00~10:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["posture","health"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"폼롤러 & 스트레칭","d":"월·수·금","dd":[1,3,5],"t":"21:00~21:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"77,000원"},"unit":"월","p":["posture","health"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"라인댄스 (초중급)","d":"화·목","dd":[2,4],"t":"09:00~09:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"라인댄스 (중급)","d":"화·목","dd":[2,4],"t":"17:00~17:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"라인댄스 (중급)","d":"화·목","dd":[2,4],"t":"18:00~18:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"라인댄스 (초중급)","d":"화·목","dd":[2,4],"t":"19:00~19:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"방송댄스","d":"화·목","dd":[2,4],"t":"20:00~20:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"줌바댄스","d":"화·목","dd":[2,4],"t":"21:10~22:00","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"66,000원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"K-POP댄스","d":"토","dd":[6],"t":"10:00~10:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"36,300원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"K-POP댄스","d":"토","dd":[6],"t":"11:00~11:50","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"36,300원"},"unit":"월","p":["weight","fun"],"tel":"029015178"},{"fl":"2F","tab":"gx","n":"헬스장(자유 이용)","d":"월~일","dd":[0,1,2,3,4,5,6],"t":"평일 06:00~21:50 · 토 ~17:50 · 일 09:00~17:50","tl":"하루 1회 3시간","tg":["성인","청소년","어르신"],"fee":{"성인":"44,000원","청소년":"33,000원","어르신":"30,000원"},"unit":"월","p":["health","weight"],"tel":"029015176","free":1,"anytime":1},{"fl":"3F","tab":"gym","n":"배드민턴 소수정예반","d":"월·수","dd":[1,3],"t":"06:00~07:30","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"100,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"배드민턴 소수정예반","d":"화·목","dd":[2,4],"t":"06:00~07:30","tl":"누구나 · 12명","tg":["성인","청소년","어르신"],"fee":{"all":"100,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"어린이 배드민턴(초급)","d":"월·수","dd":[1,3],"t":"16:00~16:50","tl":"초등생 · 16명","tg":["어린이"],"fee":{"all":"48,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"어린이 배드민턴(중급)","d":"월·수","dd":[1,3],"t":"17:00~17:50","tl":"초등생 · 16명","tg":["어린이"],"fee":{"all":"48,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"어린이·청소년 배드민턴(고급)","d":"월·수","dd":[1,3],"t":"18:00~18:50","tl":"초4~중등생 · 16명","tg":["어린이","청소년"],"fee":{"all":"48,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"실내풋살(저학년)","d":"화","dd":[2],"t":"17:00~17:50","tl":"초등 저학년 · 16명","tg":["어린이"],"fee":{"all":"40,000원"},"unit":"월 4회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"실내풋살(고학년)","d":"화","dd":[2],"t":"18:00~18:50","tl":"초등 고학년 · 16명","tg":["어린이"],"fee":{"all":"40,000원"},"unit":"월 4회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"농구교실","d":"화","dd":[2],"t":"15:30~16:50","tl":"초2~6학년 · 25명","tg":["어린이"],"fee":{"all":"44,000원"},"unit":"월 4회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"농구교실","d":"금","dd":[5],"t":"16:30~17:50","tl":"초3~중등생 · 25명","tg":["어린이","청소년"],"fee":{"all":"44,000원"},"unit":"월 4회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"농구교실","d":"일 (2·4주)","dd":[0],"t":"09:00~10:20","tl":"초등~중등생 · 25명","tg":["어린이","청소년"],"fee":{"all":"22,000원"},"unit":"월 2회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 개인레슨","d":"월·수","dd":[1,3],"t":"08:00~08:50","tl":"누구나 · 8명","tg":["성인","청소년","어르신"],"fee":{"all":"80,000원"},"unit":"월 8회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 개인레슨","d":"금","dd":[5],"t":"08:00~08:50","tl":"누구나 · 8명","tg":["성인","청소년","어르신"],"fee":{"all":"40,000원"},"unit":"월 4회","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 오전 1반","d":"월~금","dd":[1,2,3,4,5],"t":"09:00~10:20","tl":"성인 · 30명","tg":["성인","어르신"],"fee":{"성인":"66,000원","어르신":"46,200원"},"unit":"월","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 오전 2반","d":"월~금","dd":[1,2,3,4,5],"t":"10:30~11:50","tl":"성인 · 30명","tg":["성인","어르신"],"fee":{"성인":"66,000원","어르신":"46,200원"},"unit":"월","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 저녁 1반","d":"월·수·금","dd":[1,3,5],"t":"19:00~20:20","tl":"성인 · 30명","tg":["성인","어르신"],"fee":{"성인":"55,000원","어르신":"38,500원"},"unit":"월","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"탁구 저녁 2반","d":"월·수·금","dd":[1,3,5],"t":"20:30~21:50","tl":"성인 · 30명","tg":["성인","어르신"],"fee":{"성인":"55,000원","어르신":"38,500원"},"unit":"월","p":["fun","health"],"tel":"029015178"},{"fl":"3F","tab":"gym","n":"농구 일일입장","d":"월~금","dd":[1,2,3,4,5],"t":"13:00~15:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"4,000원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":""},{"fl":"3F","tab":"gym","n":"농구 일일입장","d":"화","dd":[2],"t":"19:00~21:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"4,000원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":""},{"fl":"3F","tab":"gym","n":"농구 일일입장","d":"목","dd":[4],"t":"17:00~19:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"4,000원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":""},{"fl":"3F","tab":"gym","n":"농구 일일입장","d":"토","dd":[6],"t":"10:00~12:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"5,200원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":"주말 30% 할증 포함"},{"fl":"3F","tab":"gym","n":"농구 일일입장","d":"일","dd":[0],"t":"10:30~12:30","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"5,200원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":"주말 30% 할증 포함"},{"fl":"3F","tab":"gym","n":"배드민턴 일일입장","d":"목","dd":[4],"t":"19:00~21:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"all":"2,000원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":""},{"fl":"3F","tab":"gym","n":"배드민턴 일일입장","d":"토·일","dd":[6,0],"t":"15:00~17:00","tl":"누구나 · 40명","tg":["성인","청소년","어린이","어르신"],"fee":{"성인":"2,600원","어르신":"2,600원","청소년":"1,950원","어린이":"1,300원"},"unit":"1회(2시간)","p":["fun","health"],"tel":"029015178","free":1,"note":"주말 30% 할증 포함"}];
+    window.__PROGRAMS = PROGRAMS;
     /* ══ 자주 묻는 질문(검색형) · AI로 초안 작성 → 담당자 검수 후 게시 ══
        q: 질문 / k: 검색어(| 구분) / a: 답변 / s: 근거 항목 / go: 이동할 탭 */
     var FAQ = [
+      {q:'실내체육관 대관은 어떻게 하나요?', k:'대관|빌리|단체|예약|체육관 사용', a:'토·일(일요일은 2·4주) <b>13:00~15:00</b>에 사전 예약 단체가 이용합니다. 신청은 공단 온라인 예약시스템, 사용료와 절차는 <b>02-901-5178</b>로 문의해 주세요.', s:'3층 실내체육관 대관 안내', go:'gym'},
+      {q:'프로그램별 대상·준비물은?', k:'프로그램 정보|프로그램 소개|프로그램 설명|대상 연령|몇 학년', a:'<b>프로그램 정보</b>에서 GX·실내체육관 프로그램별 대상·정원·준비물을 확인할 수 있습니다.', s:'프로그램 정보', go:'gx', act:'prog'},
+      {q:'어느 강사가 가르치나요?', k:'강사|선생님|코치|지도자', a:'<b>강사 정보</b>에서 GX·실내체육관 강사별 담당 프로그램과 시간을 확인할 수 있습니다.', s:'강사 정보', go:'gx', act:'teacher'},
+      {q:'할인 받으면 수강료가 얼마인가요?', k:'계산|계산기|얼마|할인 금액|예상 금액', a:'<b>수강료 계산기</b>에서 프로그램과 할인 항목을 고르면 예상 금액을 볼 수 있습니다.', s:'수강료 계산기', go:'info', act:'calc'},
+      {q:'수영장 이용 매너를 알려주세요', k:'매너|예절|수칙|이용수칙|레인|다이빙|드라이기', a:'입수 전 · 수영 중 · 수영 후에 지켜 주실 <b>12가지</b>를 모아 두었습니다.', s:'수영장 매너', go:'swim', act:'manner'},
       {q:'센터 운영시간이 어떻게 되나요?', k:'운영시간|이용시간|영업시간|몇시|몇 시|오픈|여는|닫는|마감시간|문 여|문 닫', a:'평일 <b>06:00~22:00</b>, 토요일 <b>06:00~18:00</b>, 일요일 <b>09:00~18:00</b>(2·4주 일요일만 운영)입니다.', s:'센터 이용시간', go:'home'},
       {q:'휴관일은 언제인가요?', k:'휴관|휴무|쉬는 날|쉬는날|쉬어|문 안|노는 날|공휴일', a:'매월 <b>1·3·5주 일요일</b>과 <b>공휴일(대체공휴일 포함)</b>은 휴관합니다.', s:'오늘 안내', go:'home', dyn:'next'},
       {q:'층별로 어떤 시설이 있나요?', k:'층|몇 층|몇층|어디|위치|시설 배치|엘리베이터|안내데스크', a:'<b>3층</b> 실내체육관, <b>2층</b> 헬스장·GX실, <b>1층</b> 수영장·안내데스크, <b>지하 1·2층</b> 주차장입니다.', s:'층별 안내', go:'home'},
@@ -2278,7 +2928,7 @@
       {q:'수강 접수는 어떻게 하나요?', k:'접수|신청|수강신청|등록|가입|온라인 접수|재등록|신규|접수 기간|접수 일정', a:'센터 홈페이지에서 <b>온라인 접수</b>합니다. 매월 <b>재접수</b>(기존 수강생) 후 <b>신규 접수</b>를 이틀간 진행하며, 첫날은 <b>관내(도봉구민)</b>, 다음 날은 <b>관외</b> 접수입니다. 2·3층(GX·실내체육관)은 잔여 강좌에 한해 <b>익월 10일까지 연장 접수</b>합니다. 이달 일정은 홈 화면 「이달의 접수 안내」를 확인해 주세요.', s:'이달의 접수 안내 · 유의 사항', go:'home'},
       {q:'연장 접수(추가 접수)가 있나요?', k:'연장|연장 접수|추가 접수|중간 등록|잔여|남은 자리|빈자리|여석', a:'2·3층 <b>GX·실내체육관</b>은 잔여 강좌에 한해 <b>익월 10일까지 연장 접수</b>합니다. 수영·헬스는 인기 프로그램으로 보통 <b>재접수·신규 접수 기간에 마감</b>됩니다.', s:'이달의 접수 안내', go:'home'},
       {q:'관외(도봉구 외) 주민도 접수할 수 있나요?', k:'관외|관내|타구|다른 구|도봉구 외|구민 아닌|외부', a:'신규 접수 <b>첫날은 관내(도봉구민)</b>, <b>다음 날은 관외</b> 접수입니다. 관내 접수 시 구민 인증이 필요합니다.', s:'이달의 접수 안내 · 유의 사항', go:'home'},
-      {q:'도봉구민 우선 접수는 어떻게 하나요?', k:'구민|구민 인증|도봉구민|우선 접수|주민 인증', a:'도봉구민 우선 접수 시 <b>구민 인증이 필수</b>입니다(온라인·현장 인증).', s:'유의 사항', go:'info'},
+      {q:'도봉구민 우선 접수는 어떻게 하나요?', k:'구민|구민 인증|도봉구민|우선 접수|주민 인증', a:'도봉구민 우선 접수 시 <b>구민 인증이 필수</b>입니다(온라인 비대면조회서비스 또는 현장 인증). 인증은 <b>6개월마다</b> 필요합니다.', s:'유의 사항', go:'info'},
       {q:'환불은 어떻게 되나요?', k:'환불|취소|해지|돌려|반환|그만', a:'신규접수일 이전 <b>100%</b>, 개강 전(신규접수일부터) <b>10% 공제</b> 후 환불(당일 환불은 100%), 개강 후 <b>총 회비의 10% + 경과일수 일할 공제</b>, 폐강 시 <b>100%</b> 환불입니다. 개강은 매월 1일 기준입니다.', s:'환불 안내', go:'info'},
       {q:'전화로 환불할 수 있나요?', k:'전화 환불|전화로 환불|환불 신청|환불 방법', a:'환불은 <b>인터넷 및 방문 신청만 가능</b>하며, 전화 환불은 불가합니다.', s:'환불 안내', go:'info'},
       {q:'수강료 할인 대상은?', k:'할인|감면|다둥이|장애인|국가유공자|기초생활|수급자|병역명문가|자원봉사|토박이|그린카드|에코카드', a:'다둥이 행복카드(도봉구 주소) <b>50%</b>, 장애인·국가유공자·기초생활수급자 및 병역명문가·자원봉사증·토박이증(도봉구 거주자에 한함) <b>50%</b>, 그린(에코)카드 본인 <b>5%</b>입니다. 65세 이상 할인은 별도로 안내합니다. 감면대상자는 증빙서류를 지참해 주세요.', s:'수강료 할인 대상', go:'info'},
@@ -2306,10 +2956,10 @@
       {q:'배드민턴 일일입장은 언제인가요?', k:'배드민턴 일일|배드민턴 자유|배드민턴 개인|배드민턴 치|자유 배드민턴', a:'<b>목 19:00~21:00</b>(2,000원), <b>토·일 15:00~17:00</b>(성인 2,600원 · 청소년 1,950원 · 어린이 1,300원, 주말 30% 할증 포함)입니다. 2시간 기준 40명, 일요일은 2·4주만 운영합니다.', s:'일일입장', go:'gym'},
       {q:'농구 일일입장은 언제인가요?', k:'농구 일일|농구 자유|농구 개인|농구 하|자유 농구', a:'<b>월~금 13:00~15:00</b>, 화 19:00~21:00, 목 17:00~19:00(4,000원), 토 10:00~12:00, 일 10:30~12:30(5,200원)입니다. 2시간 기준 40명입니다.', s:'일일입장', go:'gym'},
       {q:'탁구 강습은 언제 있나요?', k:'탁구|탁구 강습|탁구 반|핑퐁', a:'오전 1반 월~금 09:00~10:20, 오전 2반 10:30~11:50(<b>66,000원</b>, 경로 46,200원), 저녁 1반 월·수·금 19:00~20:20, 저녁 2반 20:30~21:50(<b>55,000원</b>, 경로 38,500원)입니다. 탁구 개인레슨은 별도 할인이 없습니다.', s:'3층 일반 프로그램', go:'gym'},
+      {q:'어린이 수영은 몇 학년부터 등록하나요?', k:'학년|예비|초1|초4|중1|어린이 수영|학년별|미취학', a:'2027년 기준 <b>예비 초1</b>은 1월부터 16시 저학년, <b>예비 초4</b>는 1월부터 17시 고학년(16시는 2월까지), <b>예비 중1</b>은 1월부터 성인수영(17시는 2월까지)을 수강할 수 있습니다.', s:'어린이수영 학년별 등록 기준', go:'swim'},
       {q:'어린이 프로그램은 무엇이 있나요?', k:'어린이|아이|초등|키즈|유아|학생|방과후', a:'어린이 수영교실(초1~3·초4~6), 어린이 배드민턴, 실내풋살(저·고학년), 농구교실이 있습니다. 「나에게 맞는 운동 찾기」에서 요일·시간별로 확인할 수 있습니다.', s:'1층 수영 · 3층 실내체육관', go:'', act:'finder'},
       {q:'수업 횟수가 적은 달은 수강료가 다른가요?', k:'횟수|월 8회|월 4회|수업 횟수|일할', a:'월별 지정 횟수(8회·4회) 미만 프로그램은 <b>수강료가 일부 조정</b>됩니다.', s:'3층 일반 프로그램', go:'gym'},
       {q:'제 등록 내역이나 결제 내역을 알 수 있나요?', k:'내 등록|등록 내역|결제 내역|내 정보|회원정보|마이페이지|내 수강|조회|잔여', a:'이 안내에서는 <b>개인 정보를 확인할 수 없습니다.</b> 센터 홈페이지 또는 종합안내(02-901-5170~1)로 문의해 주세요.', s:'개인정보 미처리 안내', go:'', tel:'029015170'},
-      {q:'사람이 적은 시간은 언제인가요?', k:'혼잡|붐비|사람 많|사람 적|한산|여유|이용 인원|몇 명', a:'「이용 현황」에서 지난 4주 입장·발권 기록을 바탕으로 1층 수영장·2층 헬스장·GX실의 시간대별 이용 정도와 3층 일일입장 이용 정도를 확인할 수 있습니다(실시간 인원 아님).', s:'이용 현황', go:'', act:'usage'},
       {q:'휴관·변경 소식을 받아볼 수 있나요?', k:'카카오톡|카톡|알림|소식|공지|채널|sns', a:'공단 <b>카카오톡 채널</b>을 추가하시면 휴관·프로그램 변경 안내를 바로 받아보실 수 있습니다. 공지사항은 센터 홈페이지에서도 확인할 수 있습니다.', s:'공단 SNS 채널', go:'home'}
     ];
 
@@ -2452,7 +3102,7 @@
         if(f.dyn === 'next'){ var nx = nextClosed(2); if(nx.length) extra = '<br>다음 휴관일: ' + esc(nx.join(' · ')); }
         var btns = '';
         if(f.go) btns += '<button class="sm-btn" data-tab="' + f.go + '">관련 화면 보기</button>';
-        if(f.act) btns += '<button class="sm-btn" data-open="' + f.act + '">' + (f.act === 'finder' ? '운동 찾기 열기' : '이용 현황 열기') + '</button>';
+        if(f.act) btns += '<button class="sm-btn" data-open="' + f.act + '">' + (f.act === 'prog' ? '프로그램 정보 열기' : f.act === 'teacher' ? '강사 정보 열기' : f.act === 'calc' ? '수강료 계산기 열기' : f.act === 'manner' ? '수영장 매너 열기' : '운동 찾기 열기') + '</button>';
         if(f.tel) btns += '<a class="sm-btn tel" href="tel:' + f.tel + '">전화 ' + TEL[f.tel] + '</a>';
         return '<div class="qa"><div class="qa-q">Q. ' + esc(f.q) + '</div><div class="qa-a">' + f.a + extra + '</div>' +
                '<div class="qa-s no-read">근거: ' + esc(f.s) + ' · 기준일 ' + CFG.basis + '</div>' +
@@ -2518,12 +3168,7 @@
         if(p.n.indexOf('탁구 개인레슨') === 0) return '특화 프로그램으로 별도 할인 없음';
         return '';
       }
-      function seatOf(p){
-        if(!usage || !usage.classes) return '';
-        var st = '';
-        usage.classes.forEach(function(c){ if(c.name === p.n && (!c.time || p.t.indexOf(c.time) === 0)) st = c.status; });
-        return st;
-      }
+      function seatOf(p){ return window.__seatText ? window.__seatText(usage, p) : ''; }
       function finderHtml(){
         function grp(title, key, arr, single){
           return '<div class="fd-g"><div class="fd-t">' + title + '</div><div class="chips" data-g="' + key + '"' + (single ? ' data-single="1"' : '') + '>' +
@@ -2553,7 +3198,7 @@
             var p = r.p, st = seatOf(p), sn = seniorNote(p);
             return '<div class="fd-card fl-' + p.tab + '"><div class="fd-h"><span class="fd-fl">' + p.fl + '</span><b>' + esc(p.n) + '</b>' +
               (st ? '<span class="seat s-' + (st.indexOf('마감 임박') > -1 ? 'warn' : st.indexOf('마감') > -1 ? 'full' : 'ok') + '">' + esc(st) + '</span>' : '') + '</div>' +
-              '<div class="fd-m">' + esc(p.d) + ' · ' + esc(p.t) + '</div>' +
+              '<div class="fd-m">' + esc(p.d) + ' · ' + esc(p.t) + (window.__teacher(p) ? ' · 강사 ' + esc(window.__teacher(p)) : '') + '</div>' +
               '<div class="fd-m">대상 ' + esc(p.tl) + ' · <b>' + esc(feeOf(p)) + '</b>' + (p.note ? ' (' + esc(p.note) + ')' : '') + '</div>' +
               (sn ? '<div class="fd-sn">' + esc(sn) + '</div>' : '') +
               '<div class="qa-b"><button class="sm-btn" data-tab="' + p.tab + '">' + TABNAME[p.tab] + ' 안내</button><a class="sm-btn tel" href="tel:' + p.tel + '">전화 ' + TEL[p.tel] + '</a></div></div>';
@@ -2578,7 +3223,7 @@
         renderFinder();
       }
 
-      /* ── 이용 현황(usage.json · 월 1회 갱신) ── */
+      /* ── 잔여석(usage.json) ── */
       function loadUsage(cb){
         if(usageTried){ if(cb) cb(); return; }
         usageTried = true;
@@ -2587,52 +3232,6 @@
           .then(function(u){ usage = u; if(cb) cb(); })
           .catch(function(){ usage = null; if(cb) cb(); });
       }
-      function lv(x, cut){ return x < cut[0] ? 0 : x < cut[1] ? 1 : 2; }
-      var LV = ['여유','보통','붐빔'];
-      function usageHtml(day){
-        if(!usage) return '<div class="fd-none">이용 현황은 <b>매월 초 갱신</b>될 예정입니다.<br>지금은 준비 중이에요.</div>' +
-          '<div class="sm-foot no-read">1층·2층은 출입 게이트 입장 기록, 3층은 일일입장 발권 기록을 시간대별로 집계해 안내할 예정입니다(개인정보 미포함).</div>';
-        var h = '<div class="us-basis">집계 기간 ' + esc(usage.period || '') + ' · 갱신 ' + esc(usage.updated || '') + '</div>';
-        var fls = [['floor1','1층 수영장'],['floor2','2층 헬스장·GX실']].filter(function(x){ return usage[x[0]] && usage[x[0]].byDay; });
-        if(fls.length){
-          h += '<div class="us-dsel"><span>요일 선택</span><div class="chips" id="us-days">' +
-            [1,2,3,4,5,6,0].map(function(d){ return '<button type="button" class="chip" aria-pressed="' + (d === day) + '" data-d="' + d + '">' + DAYS[d] + '</button>'; }).join('') + '</div></div>';
-          fls.forEach(function(x){
-            var f = usage[x[0]], row = f.byDay[String(day)] || {}, cut = f.cut || [30, 60], hrs = Object.keys(row).sort();
-            h += '<h3 class="us-h">' + esc(f.title || x[1]) + ' <small>(' + DAYS[day] + '요일)</small></h3>';
-            h += hrs.length ? '<div class="us-list">' + hrs.map(function(k){
-                var l = lv(row[k], cut);
-                return '<div class="us-row"><span>' + k + '시대</span><span class="lv lv' + l + '">' + LV[l] + '</span></div>'; }).join('') + '</div>'
-              : '<div class="fd-none">이 요일은 운영 기록이 없어요.</div>';
-          });
-          h += '<div class="us-note">출입 게이트 입장 기록 기준 · 실시간 재실 인원이 아닙니다.</div>';
-        }
-        if(usage.daily && usage.daily.length){
-          var c2 = usage.dailyCut || [0.4, 0.75];
-          h += '<h3 class="us-h">3층 실내체육관 일일입장</h3><div class="us-list">' + usage.daily.map(function(x){
-            var l = lv((x.avg || 0) / (x.cap || 40), c2);
-            return '<div class="us-row"><span>' + esc(x.name) + ' · ' + esc(x.day) + ' ' + esc(x.time) + '</span><span class="lv lv' + l + '">' + LV[l] + '</span></div>'; }).join('') + '</div>' +
-            '<div class="us-note">일일입장 발권 기준 · 강습·대관 인원은 포함되지 않습니다.</div>';
-        }
-        if(usage.classes && usage.classes.length){
-          h += '<h3 class="us-h">강좌 여석 ' + esc(usage.classMonth ? '(' + usage.classMonth + ')' : '') + '</h3><div class="us-list">' + usage.classes.map(function(c){
-            var s = c.status || '', k = s.indexOf('마감 임박') > -1 ? 'warn' : s.indexOf('마감') > -1 ? 'full' : 'ok';
-            return '<div class="us-row"><span>' + esc(c.name) + (c.time ? ' · ' + esc(c.time) : '') + '</span><span class="seat s-' + k + '">' + esc(s) + '</span></div>'; }).join('') + '</div>';
-        }
-        return h + '<div class="sm-foot no-read">지난 기록을 집계한 참고 정보입니다(개인정보 미포함). 담당자가 확인 후 매월 갱신합니다.</div>';
-      }
-      function openUsage(){
-        var day = new Date().getDay();
-        openSheet('이용 현황', '<div class="fd-none">불러오는 중…</div>');
-        loadUsage(function(){
-          function draw(){ shBody.innerHTML = usageHtml(day);
-            var dd = document.getElementById('us-days');
-            if(dd) dd.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if(!c) return; day = +c.dataset.d; draw(); });
-          }
-          draw();
-        });
-      }
-
       /* ── English · 쉬운 말 ── */
       function openEnglish(){
         var t = today0(), y = why(t);
@@ -2676,7 +3275,162 @@
         openSheet('쉬운 말 · English', html);
       }
 
-      var OPEN = { finder: openFinder, faq: openFaq, usage: openUsage, english: openEnglish, easy: openEasy, lang: openLang };
+      function openManner(){ openSheet('수영장 매너', "<p class=\"mn-lead\">수영 강습 · 자유수영을 이용하실 때 함께 지켜 주세요.<\/p><h3 class=\"mn-g\">입수 전<\/h3><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M184,72,161.91,201.31a8,8,0,0,1-13.54,4.34l-98-98a8,8,0,0,1,4.34-13.54Z\" opacity=\"0.2\"/><path d=\"M64,236a12,12,0,1,1-12-12A12,12,0,0,1,64,236Zm20-44a12,12,0,1,0,12,12A12,12,0,0,0,84,192Zm-64,0a12,12,0,1,0,12,12A12,12,0,0,0,20,192Zm32-32a12,12,0,1,0,12,12A12,12,0,0,0,52,160ZM256,40a8,8,0,0,1-8,8H219.31L191.46,75.86,169.8,202.65a16,16,0,0,1-27.09,8.66l-98-98a16,16,0,0,1,8.69-27.1L180.14,64.54l30.2-30.2A8,8,0,0,1,216,32h32A8,8,0,0,1,256,40ZM174.21,81.79,56,102l98,98Z\"/><\/svg><\/span><div><b><i>1<\/i>수영장 이용 전 샤워하기<\/b><p>집에서 샤워하고 오셨더라도 센터 샤워실에서 간단히 씻은 뒤 수영복으로 갈아입습니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M104,40a24,24,0,1,1,24,24A24,24,0,0,1,104,40ZM212,80H44c-12.87,0-16.71,17.5-5,22.9L96,128,73.13,214.93a12,12,0,0,0,21.75,10.14L128,168l33.12,57.07a12,12,0,0,0,21.75-10.14L160,128l57-25.1C228.69,97.5,224.85,80,212,80Z\" opacity=\"0.2\"/><path d=\"M160,40a32,32,0,1,0-32,32A32,32,0,0,0,160,40ZM128,56a16,16,0,1,1,16-16A16,16,0,0,1,128,56ZM231.5,87.71A19.62,19.62,0,0,0,212,72H44a20,20,0,0,0-8.38,38.16l.13.06,50.75,22.35-21,79.72A20,20,0,0,0,102,228.82l26-44.88,26,44.88a20,20,0,0,0,36.4-16.53l-21-79.72,50.75-22.35.13-.06A19.63,19.63,0,0,0,231.5,87.71Zm-17.8,7.9-56.93,25.07a8,8,0,0,0-4.51,9.36L175.13,217a7,7,0,0,0,.49,1.35,4,4,0,1,1-7.25,3.38c-.11-.22-.22-.43-.34-.63L134.92,164a8,8,0,0,0-13.84,0L88,221.06c-.12.2-.23.41-.34.63a4,4,0,1,1-7.25-3.38,7,7,0,0,0,.49-1.35L103.74,130a8,8,0,0,0-4.51-9.36L42.3,95.61A4,4,0,0,1,44,88H212a4,4,0,0,1,1.73,7.61Z\"/><\/svg><\/span><div><b><i>2<\/i>강습 전 준비운동하기<\/b><p>충분히 준비운동을 합니다. 강습 시작 전에는 <b>임의 입수와 다이빙을 하지 않습니다.<\/b><\/p><\/div><\/div><h3 class=\"mn-g\">수영 중<\/h3><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,128l-72,72V56Z\" opacity=\"0.2\"/><path d=\"M221.66,122.34l-72-72A8,8,0,0,0,136,56v64H40a8,8,0,0,0,0,16h96v64a8,8,0,0,0,13.66,5.66l72-72A8,8,0,0,0,221.66,122.34ZM152,180.69V75.31L204.69,128Z\"/><\/svg><\/span><div><b><i>3<\/i>레인에서는 오른쪽으로 이동<\/b><p>레인 안에서는 항상 오른쪽 방향으로 이동합니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,80v96H48V80Z\" opacity=\"0.2\"/><path d=\"M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z\"/><\/svg><\/span><div><b><i>4<\/i>앞사람과 거리 유지하기<\/b><p>충분히 거리를 두고 출발합니다. 앞사람의 발을 고의로 건드리거나 바짝 따라붙지 않습니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z\"/><\/svg><\/span><div><b><i>5<\/i>레인 중간에 멈추거나 걷지 않기<\/b><p>걸어야 할 때는 레인 가장자리로 이동해 다른 이용자의 통행을 막지 않습니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM112,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Z\"/><\/svg><\/span><div><b><i>6<\/i>휴식은 레인 양쪽 끝에서<\/b><p>레인 가운데는 비워 두고 양쪽 끝에서 쉽니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,144a80,80,0,0,1-160,0c0-72,80-128,80-128S208,72,208,144Z\" opacity=\"0.2\"/><path d=\"M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z\"/><\/svg><\/span><div><b><i>7<\/i>침·콧물은 지정된 곳에<\/b><p>수영장 안이나 주변에 뱉지 말고, 풀 바깥쪽 <b>트렌치 커버(파란색)<\/b>에 처리합니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M195.88,195.88l-39.6-39.6a40,40,0,0,0,0-56.56l39.6-39.6A96,96,0,0,1,195.88,195.88ZM60.12,60.12a96,96,0,0,0,0,135.76l39.6-39.6a40,40,0,0,1,0-56.56Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z\"/><\/svg><\/span><div><b><i>8<\/i>몸에 이상이 있으면 바로 알리기<\/b><p>즉시 운동을 멈추고 <b>안전요원<\/b>에게 알려 주세요.<\/p><\/div><\/div><h3 class=\"mn-g\">수영 후<\/h3><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M160,32V224L88,168H40a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8H88Z\" opacity=\"0.2\"/><path d=\"M192,152V104a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Zm40-72a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,232,80ZM221.92,210.62a8,8,0,1,1-11.84,10.76L168,175.09V224a8,8,0,0,1-12.91,6.31L85.25,176H40a16,16,0,0,1-16-16V96A16,16,0,0,1,40,80H81.55L50.08,45.38A8,8,0,0,1,61.92,34.62ZM152,157.49,96.1,96H40v64H88a7.94,7.94,0,0,1,4.91,1.69L152,207.64ZM125.06,69.31l26.94-21v58.47a8,8,0,0,0,16,0V32a8,8,0,0,0-12.91-6.31l-39.85,31a8,8,0,0,0,9.82,12.63Z\"/><\/svg><\/span><div><b><i>9<\/i>샤워실에서는 조용히<\/b><p>다른 이용자를 위해 큰 소리로 대화하지 않습니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M184,192v24a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V192Z\" opacity=\"0.2\"/><path d=\"M200,24H72A24,24,0,0,0,48,48V216a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V48a8,8,0,0,1,16,0V152a8,8,0,0,0,16,0V48A24,24,0,0,0,200,24ZM72,40H177.37A23.84,23.84,0,0,0,176,48V184H64V48A8,8,0,0,1,72,40ZM64,216V200H176v16Z\"/><\/svg><\/span><div><b><i>10<\/i>물기를 닦고 탈의실로<\/b><p>미끄럼 사고 예방을 위해 몸의 물기를 최대한 닦은 뒤 이동합니다.<span class=\"mn-warn\">수영복을 입은 채 탈의실 사물함을 이용하시면 안 됩니다.<\/span><\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M168,32,30.68,54.89A8,8,0,0,0,24,62.78v50.44a8,8,0,0,0,6.68,7.89L168,144a56,56,0,0,0,0-112Zm0,80a24,24,0,1,1,24-24A24,24,0,0,1,168,112Z\" opacity=\"0.2\"/><path d=\"M200,88a32,32,0,1,0-32,32A32,32,0,0,0,200,88Zm-32,16a16,16,0,1,1,16-16A16,16,0,0,1,168,104Zm9.42,102.62L209,137.07A64,64,0,0,0,168,24a8.4,8.4,0,0,0-1.32.11L29.37,47A16,16,0,0,0,16,62.78v50.44A16,16,0,0,0,29.37,129L128,145.44V200a16,16,0,0,0,16,16,40,40,0,0,0,40,40h16a8,8,0,0,0,0-16H184a24,24,0,0,1-24-24h2.85A16,16,0,0,0,177.42,206.62ZM32,62.78,168.64,40a48,48,0,0,1,0,96L32,113.23Zm134.68,89.11A8.4,8.4,0,0,0,168,152a63.9,63.9,0,0,0,17.82-2.54l-23,50.54H144V148.11Z\"/><\/svg><\/span><div><b><i>11<\/i>드라이기는 머리 건조에만<\/b><p>몸이나 수영복을 말리는 데 사용하지 않습니다.<\/p><\/div><\/div><div class=\"mn-i\"><span class=\"mn-ic\"><svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/><\/svg><\/span><div><b><i>12<\/i>정해진 시간 안에 퇴실하기<\/b><p>다음 강습 이용자를 위해 샤워와 준비를 마치고 <b>25분까지<\/b> 퇴실해 주세요.<\/p><\/div><\/div><div class=\"mn-end\">다른 회원을 배려하고<br>직원과 강사의 안내에 따라 주세요.<\/div><div class=\"mn-sign\">도봉동실내스포츠센터<br><span lang=\"en\">Dobong-dong Indoor Sports Center<\/span><\/div>"); }
+
+      /* ── 수강료 계산기 (선택 내용은 저장되지 않음) ── */
+      var DC = [['none','해당 없음',0,''],['multi','다둥이 행복카드',50,'다둥이 행복카드(도봉구 주소)'],['welfare','장애인 · 국가유공자 · 기초생활수급자',50,'해당 증명서'],['honor','병역명문가 · 자원봉사증 · 토박이증',50,'해당 증서(도봉구 거주자)'],['green','그린(에코)카드',5,'그린(에코)카드(본인)']];
+      var CALC_LIST = PROGRAMS.filter(function(p){ return (!p.free || p.n.indexOf('헬스장') === 0) && Object.keys(p.fee || {}).length; });
+      var cart = [];
+      function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+      function num(v){ return Number(String(v || '').replace(/[^0-9]/g,'')); }
+      function calcKey(p){ return p.fl + '|' + p.n + '|' + p.d + '|' + JSON.stringify(p.fee); }
+      function calcItems(fl){ var seen = {}; return CALC_LIST.filter(function(p){ var k = calcKey(p); if(p.fl !== fl || seen[k]) return false; return seen[k] = true; }); }
+      function ageList(p){
+        var f = p.fee;
+        if(f.all) return p.tab === 'gx' ? [['성인','일반'],['어르신','65세 이상']] : [['all','일반']];
+        return ['성인','청소년','어르신','어린이'].filter(function(k){ return f[k]; }).map(function(k){ return [k, k === '어르신' ? '65세 이상' : k === '청소년' ? '청소년(중·고생)' : k]; });
+      }
+      function calcPrice(p, age, dc){
+        var f = p.fee, senior = age === '어르신';
+        var normal = num(senior ? (f['성인'] || f.all) : (f[age] || f.all));
+        var price = normal, label = '할인 없음', docs = '';
+        if(p.n.indexOf('탁구 개인레슨') === 0) return {normal:normal, price:normal, label:'특화 프로그램 · 할인 없음', docs:''};
+        if(senior){
+          if(f['어르신']){ price = num(f['어르신']); label = p.tab === 'swim' || p.n.indexOf('헬스장') === 0 ? '65세 이상 경로 요금' : '65세 이상 할인'; }
+          else if(p.tab === 'gx'){ price = normal / 2; label = '65세 이상 GX 50%'; }
+          if(price < normal) docs = '신분증';
+        }
+        var d = DC.filter(function(x){ return x[0] === dc; })[0];
+        if(d && d[2]){
+          var v = Math.floor(normal * (100 - d[2]) / 1000) * 10;
+          if(v < price){ price = v; label = d[1] + ' ' + d[2] + '%'; docs = d[3]; }
+        }
+        return {normal:normal, price:price, label:label, docs:docs};
+      }
+      function openCalc(pre){
+        var st = {fl:'2F', i:0, age:'', dc:'none'};
+        if(pre){ st.fl = pre.fl; var at = calcItems(pre.fl).map(function(p){ return p.n + '|' + p.d; }).indexOf(pre.n + '|' + pre.d); if(at > -1) st.i = at; }
+        openSheet('수강료 계산기', '<div id="calc"></div>');
+        var box = document.getElementById('calc');
+        function chip(k, v, label, on){ return '<button type="button" class="chip" data-' + k + '="' + esc(v) + '" aria-pressed="' + on + '">' + esc(label) + '</button>'; }
+        function draw(){
+          var list = calcItems(st.fl), p = list[st.i] || list[0], ages = ageList(p);
+          if(!ages.some(function(a){ return a[0] === st.age; })) st.age = ages[0][0];
+          var r = calcPrice(p, st.age, st.dc), total = cart.reduce(function(a,c){ return a + c.price; }, 0);
+          box.innerHTML = '<div class="fd-t">① 프로그램</div><div class="chips">' + [['1F','수영'],['2F','GX · 헬스'],['3F','체육관']].map(function(a){ return chip('fl', a[0], a[1], st.fl === a[0]); }).join('') + '</div>' +
+            '<select class="cc-sel" aria-label="프로그램 선택">' + list.map(function(q, i){ return '<option value="' + i + '"' + (i === st.i ? ' selected' : '') + '>' + esc(q.n) + ' (' + esc(q.d) + ')</option>'; }).join('') + '</select>' +
+            '<div class="fd-t">② 대상</div><div class="chips">' + ages.map(function(a){ return chip('age', a[0], a[1], st.age === a[0]); }).join('') + '</div>' +
+            '<div class="fd-t">③ 할인 항목 (하나만 선택)</div><div class="cc-dc">' + DC.map(function(d){ return '<button type="button" data-dc="' + d[0] + '" aria-pressed="' + (st.dc === d[0]) + '"><span>' + esc(d[1]) + '</span><b>' + (d[2] ? d[2] + '%' : '') + '</b></button>'; }).join('') + '</div>' +
+            (window.__teacher(p) ? '<p class="tc-line">담당 강사 <b>' + esc(window.__teacher(p)) + '</b></p>' : '') +
+            '<div class="cc-res" aria-live="polite"><span>예상 수강료 (' + esc(p.unit) + ')</span><b>' + won(r.price) + '</b>' +
+              '<em>' + (r.price < r.normal ? '<s>' + won(r.normal) + '</s> · ' + won(r.normal - r.price) + ' 할인' : '정상 요금') + '<br>적용: ' + esc(r.label) + (r.docs ? '<br>준비 서류: ' + esc(r.docs) : '') + '</em>' +
+              '<button type="button" data-add="1">＋ 합계에 담기</button></div>' +
+            (cart.length ? '<div class="cc-cart">' + cart.map(function(c, i){ return '<div><span>' + esc(c.name) + '<small>' + esc(c.sub) + '</small></span><b>' + won(c.price) + '</b><button type="button" data-del="' + i + '" aria-label="삭제">×</button></div>'; }).join('') + '<p>합계 <b>' + won(total) + '</b></p></div>' : '') +
+            '<a class="cc-go" href="' + CFG.site + '" target="_blank" rel="noopener">온라인 접수 바로가기</a>' +
+            '<div class="sm-foot no-read">예상 금액이며 실제 결제 금액은 접수 시 확정됩니다(원 단위·횟수에 따라 다를 수 있음).<br>할인이 겹치면 가장 높은 1개만 적용되고, 증빙서류 제출 전 기간은 할인되지 않습니다.</div>';
+          box.querySelector('.cc-sel').onchange = function(){ st.i = +this.value; draw(); };
+        }
+        box.addEventListener('click', function(e){
+          var b = e.target.closest('button'); if(!b) return;
+          var d = b.dataset;
+          if(d.fl){ st.fl = d.fl; st.i = 0; }
+          else if(d.age) st.age = d.age;
+          else if(d.dc) st.dc = d.dc;
+          else if(d.add){ var p = calcItems(st.fl)[st.i], r = calcPrice(p, st.age, st.dc); cart.push({name:p.n, sub:p.d + ' · ' + r.label, price:r.price}); }
+          else if(d.del) cart.splice(+d.del, 1);
+          var top = shBody.scrollTop; draw(); shBody.scrollTop = top;
+        });
+        draw();
+      }
+      window.__openCalc = openCalc;
+
+      /* ── 프로그램 정보 (센터 홈페이지 프로그램 안내 2026.12.23. 확인) ── */
+      var DETAIL = {"새벽요가":[{"w":"월·수·금 07시, 화·목 06시","i":["현대인을 위한 요가는 단순 운동이 아닌 ‘움직이는 명상’입니다.","근력, 유연성, 균형을 향상시키고 몸과 마음을 회복합니다.","마음이 안정되고 여유로워지는 효과도 기대할 수 있습니다."],"b":["소도구 요가, 하타, 빈야사, 아쉬탕 요가 수업을 진행합니다.","수강 시 땀이 많으신 분은 반드시 수건을 지참하여 땀을 닦아 주시기 바랍니다.","감염병 예방 및 위생관리를 위해 개인 요가매트나 천매트 지참을 추천드립니다.","개인 질병 및 질환은 수업 전에 알려주세요."],"p":"요가매트/천매트 지참 추천(개인위생)","e":""},{"w":"월·수·금 06시, 화·목 07시","i":["자세와 호흡을 가다듬어 정신을 통일시키는 고유한 인도의 수행법으로, 요가는 명상과 호흡, 스트레칭 등이 결합된 복합적인 심신 수련 방법입니다."],"b":["수강 시 땀이 많으신 분은 반드시 수건을 지참하여 땀을 닦아 주시기 바랍니다.","감염병 예방 및 위생관리를 위해 개인 매트를 지참해 주시길 바랍니다."],"p":"","e":""}],"다이어트요가":[{"w":"","i":["현대인을 위한 요가는 단순 운동이 아닌 ‘움직이는 명상’입니다.","근력, 유연성, 균형을 향상시키고 몸과 마음을 회복합니다.","마음이 안정되고 여유로워지는 효과도 기대할 수 있습니다."],"b":["소도구 요가, 하타, 빈야사, 아쉬탕 요가 수업을 진행합니다.","수강 시 땀이 많으신 분은 반드시 수건을 지참하여 땀을 닦아 주시기 바랍니다.","감염병 예방 및 위생관리를 위해 개인 요가매트나 천매트 지참을 추천드립니다.","개인 질병 및 질환은 수업 전에 알려주세요."],"p":"요가매트/천매트 지참 추천(개인위생)","e":""}],"힐링요가":[{"w":"","i":["자세와 호흡을 가다듬어 정신을 통일시키는 고유한 인도의 수행법으로, 요가는 명상과 호흡, 스트레칭 등이 결합된 복합적인 심신 수련 방법입니다."],"b":["수강 시 땀이 많으신 분은 반드시 수건을 지참하여 땀을 닦아 주시기 바랍니다.","감염병 예방 및 위생관리를 위해 개인 매트를 지참해 주시길 바랍니다."],"p":"","e":""}],"밸런스요가":[{"w":"","i":["불균형한 체형을 바로잡고 일상의 활력을 찾는 전신 교정 프로그램"],"b":["1주: 기초 정렬과 하체 안정성","2주: 코어 강화와 척추 가동성","3주: 전신 협응과 집중력 심화","4주: 유연성과 비틀기를 통한 완전한 균형","기대효과: 건강수명 연장, 두뇌 및 정서 건강, 성취감·자신감 회복"],"p":"편안한 복장, 필라테스양말, 개인수건","e":"수업 전 휴대전화 무음 또는 진동"}],"바른자세요가":[{"w":"","i":["굳은 몸을 깨우는 통증 완화·바른자세 요가"],"b":["1주: 거북목·말린 어깨 교정(상체정렬)","2주: 척추 기립근·코어 강화(중심잡기)","3주: 골반 중립·하체 균형(비대칭 개선)","4주: 전신 통합 정렬·명상","기대효과: 유연성 향상, 만성피로 완화, 바른 체형 유지력 강화"],"p":"편안한 복장, 필라테스양말, 개인수건","e":"수업 전 휴대전화 무음 또는 진동"}],"저녁요가 A":[{"w":"","i":["몸의 정렬을 바로잡고 불균형한 근육을 조화롭게 만들어 안정적인 밸런스를 찾습니다."],"b":["각자 몸에 맞춰 수업하며, 필요하면 도구를 활용해 안전하게 운동합니다."],"p":"요가타월(선택사항)","e":"휴대전화는 무음, 통화는 밖에서"}],"저녁요가 B":[{"w":"바른몸 체형교정","i":["쉽고 힘들지 않은 요가로 바른 자세와 마음의 평안함을 이끌어 드립니다.","폼롤러·블럭 등 소도구를 활용한 요가 수업"],"b":["1주: 바른자세 인식, 전신 긴장 완화","2주: 틀어진 부분(어깨·허리·골반) 바로잡기","3주: 일상자세 및 생활 속 교정 습관 만들기","4주: 통합·유지·셀프 체크"],"p":"개인 매트","e":"수업은 가능한 맨발로 합니다."}],"주말요가":[{"w":"","i":["생활습관에서 오는 몸의 치우침과 불편함을 다스려 체형을 바르게 잡고, 호흡과 아사나로 긴장과 이완을 조화롭게 해 몸의 기능을 활성화합니다."],"b":["시바난다(인도 전통 요가) 시퀀스 위주","매월 넷째 주 머리 서기 강습(초보자도 가능)","수업하기 편한 복장(후드·지퍼·큰 단추 옷은 삼가 주세요)"],"p":"개인 매트(권장), 개인수건","e":"수업 전 공복 상태 추천"}],"소도구 필라테스":[{"w":"","i":["신체 근육 인지력·유연성·균형성을 높이고 관절 가동범위 증진과 스트레칭으로 상해 예방을 돕습니다.","신체 좌우 밸런스 및 교정"],"b":["소도구(미니볼·밴드·써클·폼롤러)를 1주씩 사용합니다."],"p":"편한 복장(후드·지퍼 옷은 삼가 주세요)","e":""}],"SNPE 바른자세운동":[{"w":"","i":["SNPE 바른자세운동(Self Natural Posture Exercise)은 잘못된 생활습관으로 인한 척추·골반의 불균형을 바로잡고 바른 자세를 만드는 프로그램입니다.","SNPE 운동을 통해 신체 정렬 회복과 기능적인 움직임 개선을 목표로 합니다.","기대효과: 거북목·라운드 숄더 등 자세 불균형 개선, 허리·골반 주변 근육 안정화, 전신 균형 및 체형 개선"],"b":["SNPE 도구를 활용한 척추·골반 교정운동","단계별 동작 지도 및 반복 훈련, 개인별 상태에 따른 강도 조절","1주: 기본자세 점검 및 정렬 인식","2주: 척추 정렬 및 상체 안정화","3주: 골반 정렬 및 하체 안정화","4주: 전신 균형 강화 및 자세 유지 훈련"],"p":"웨이브베개, 벨트, 고리형 고관절벨트","e":"준비물 비용 별도"}],"폼롤러 & 스트레칭":[{"w":"화·목 10시","i":["폼롤러를 이용한 혈액순환과 노폐물 배출을 돕는 림프절 마사지, 경직된 근육 스트레칭 프로그램"],"b":["화요일: 워밍업 후 폼롤러로 상·하체 림프절 마사지 및 스트레칭","목요일: 폼롤러와 고무밴드를 이용한 근력운동, 림프절 마사지 및 스트레칭","수업 시작 5분 전 입장해 주세요."],"p":"고무밴드(목요일 수업 시 지참)","e":""},{"w":"월·수·금 21시","i":["스트레칭으로 이완하고 근력으로 중심을 세우며 요가로 마음의 균형을 회복합니다."],"b":["각자 몸에 맞춰 수업하며, 필요하면 도구를 활용해 안전하게 운동합니다."],"p":"요가타월(선택사항)","e":"휴대전화는 무음, 통화는 밖에서"}],"라인댄스 (초중급)":[{"w":"09시","i":["건강증진·스트레스 해소·여가활동을 위한 운동으로, 파트너 없이 줄을 맞춰 누구나 쉽게 참여할 수 있습니다.","반복 동작으로 다양한 음악과 난이도 조절이 가능해 남녀노소 모두 즐길 수 있습니다."],"b":["기본 스텝부터 단계적으로 안무를 익히고, 반복연습과 응용 동작으로 리듬감·표현력을 높입니다.","마지막에는 전체 안무를 완성해 자신감과 성취감을 높입니다.","기대효과: 균형감각·근력 향상, 우울감 감소, 스트레스 해소, 인지능력 향상"],"p":"댄스화, 편한 복장 또는 댄스복","e":""},{"w":"19시","i":["라인댄스는 신체 운동량과 더불어 뇌의 운동량을 높여 기억력 향상에도 도움을 주는 즐겁고 신나는 생활건강 댄스 프로그램입니다."],"b":["처음 접하는 분도 오래 하신 분도 장르별 테크닉을 배우며, 작품의 완성도로 자신감을 느끼고 함께 성장하는 프로그램입니다."],"p":"댄스화, 편안한 복장 또는 댄스복","e":"탈의실 내 댄스화 및 신발 착용 금지"}],"라인댄스 (중급)":[{"w":"17시·18시","i":["라인댄스는 신체 운동량과 더불어 뇌의 운동량을 높여 기억력 향상에도 도움을 주는 즐겁고 신나는 생활건강 댄스 프로그램입니다."],"b":["처음 접하는 분도 오래 하신 분도 장르별 테크닉을 배우며, 작품의 완성도로 자신감을 느끼고 함께 성장하는 프로그램입니다."],"p":"댄스화, 편안한 복장 또는 댄스복","e":"탈의실 내 댄스화 및 신발 착용 금지"}],"방송댄스":[{"w":"","i":["최신곡과 이전 인기 K-pop에 맞춰 즐겁게 운동하고, 마무리 촬영으로 지금의 모습을 추억으로 남길 수 있는 프로그램입니다."],"b":["걸그룹 곡은 평균 2~3회, 보이그룹 곡은 평균 3~4회 진행","하이라이트(후렴) 위주이며 수업곡은 익명 투표로 결정","안무 난이도에 따라 수업 회차는 달라질 수 있습니다."],"p":"실내 운동화","e":""}],"줌바댄스":[{"w":"","i":["저강도와 고강도 동작을 번갈아 하는 인터벌 방식의 댄스 피트니스로, 칼로리 소모를 유도합니다.","라틴·월드 리듬과 함께하는 파티 같은 운동입니다."],"b":["50분간 강사 동작에 맞춰 유산소·근력 운동","휴식 없이 이어지므로 수분 섭취와 휴식은 본인이 조절"],"p":"실내운동화, 개인수건, 물","e":""}],"K-POP댄스":[{"w":"","i":["K-pop 음악에 맞추어 즐겁게 몸을 움직이며 리듬감·표현력·자신감을 기르는 어린이 댄스 프로그램입니다.","아이들 눈높이에 맞춘 동작과 안무로 처음 접해도 쉽고 재미있게 참여할 수 있습니다.","월별 영상 제작 및 공유"],"b":["워밍업 및 스트레칭으로 부상 예방","K-pop 댄스 기본 스텝과 리듬 동작 연습","인기 K-pop 음악에 맞춘 안무를 수준에 맞게 단계적으로 학습","음악에 맞춰 함께 춤추며 자신감 표현"],"p":"편안한 복장, 실내운동화, 개인 물통","e":"서로 배려하고 차례를 지켜 주세요."}],"배드민턴 소수정예반":[{"w":"월·수","i":["배드민턴 기본기부터 경기 운영까지 수준별 맞춤지도","처음 접하는 입문자와 기술을 배우고 싶은 분 모두 환영합니다."],"b":["급수에 맞춘 1:1 및 2:1 맞춤 지도","수업 전 개별 스트레칭으로 부상 방지","월 8회 수업(공휴일·5주차 휴강), 8회 미만이면 강습료 조정"],"p":"개인 라켓, 배드민턴화","e":"3층은 별도 탈의실·샤워시설 없음"},{"w":"화·목","i":["기초 기술부터 실전 경기 능력까지 단계적으로 향상시키는 프로그램입니다.","체계적인 지도와 반복 훈련으로 기술 향상, 체력 증진, 스트레스 해소를 돕습니다.","게임 중심 수업으로 운동의 즐거움을 높입니다."],"b":["준비운동 및 기초 체력 훈련","기본기 지도(그립·스윙·풋워크)","기술 응용 및 랠리 훈련, 게임 및 실전 경기 운영","마무리 스트레칭 및 개별 피드백","월 8회 수업(공휴일·5주차 휴강), 8회 미만이면 강습료 조정"],"p":"개인 라켓, 실내 전용화, 운동복, 물병","e":"3층은 별도 탈의실·샤워시설 없음"}],"어린이 배드민턴(초급)":[{"w":"","i":["어린이를 대상으로 배드민턴의 기초 기술과 신체 발달을 함께 향상시키는 프로그램입니다.","기초 체력 향상, 협응력 및 순발력 발달, 스포츠맨십 향상을 목표로 합니다."],"b":["준비운동 → 배드민턴 기본기 지도 → 응용 및 게임 활동 → 피드백 순으로 진행합니다.","부상 방지를 위해 수업 전 준비운동에 적극 참여하고, 안전을 위해 강사의 지도를 따라 주세요.","월 8회 수업(공휴일 휴강), 8회 미만이면 강습료 조정"],"p":"개인 라켓, 배드민턴화","e":"탈의실 및 샤워시설 사용 불가"}],"어린이 배드민턴(중급)":[{"w":"","i":["어린이를 대상으로 배드민턴의 기초 기술과 신체 발달을 함께 향상시키는 프로그램입니다.","기초 체력 향상, 협응력 및 순발력 발달, 스포츠맨십 향상을 목표로 합니다."],"b":["준비운동 → 배드민턴 기본기 지도 → 응용 및 게임 활동 → 피드백 순으로 진행합니다.","부상 방지를 위해 수업 전 준비운동에 적극 참여하고, 안전을 위해 강사의 지도를 따라 주세요.","월 8회 수업(공휴일 휴강), 8회 미만이면 강습료 조정"],"p":"개인 라켓, 배드민턴화","e":"탈의실 및 샤워시설 사용 불가"}],"어린이·청소년 배드민턴(고급)":[{"w":"","i":["초4~중등생 대상으로 배드민턴 기술과 신체 발달을 함께 향상시키는 프로그램입니다.","기초 체력 향상, 협응력 및 순발력 발달, 스포츠맨십 향상을 목표로 합니다."],"b":["준비운동 → 배드민턴 기본기 지도 → 응용 및 게임 활동 → 피드백 순으로 진행합니다.","부상 방지를 위해 수업 전 준비운동에 적극 참여하고, 안전을 위해 강사의 지도를 따라 주세요.","월 8회 수업(공휴일 휴강), 8회 미만이면 강습료 조정"],"p":"개인 라켓, 배드민턴화","e":"탈의실 및 샤워시설 사용 불가"}],"실내풋살(저학년)":[{"w":"","i":["초등학생 저학년 대상 수업입니다.","기초체력 향상과 자신감·성취감 향상","운동능력, 협동심 및 배려심 향상","유소년 축구 지도 자격과 경험을 갖춘 선생님이 지도합니다."],"b":["볼 마스터리를 통한 발 감각 기능 향상","상황을 통한 판단능력 향상","크록스·샌들 등은 부상 위험이 있어 착용 금지","월 4회 수업(공휴일·5주차 휴강), 4회 미만이면 강습료 조정"],"p":"실내운동화(풋살화 불가)","e":"3층은 별도 탈의실·샤워시설 없음"}],"실내풋살(고학년)":[{"w":"","i":["초등학생 고학년 대상 수업입니다.","기초체력 향상과 자신감·성취감 향상","운동능력, 협동심 및 배려심 향상","유소년 축구 지도 자격과 경험을 갖춘 선생님이 지도합니다."],"b":["볼 마스터리를 통한 발 감각 기능 향상","상황을 통한 판단능력 향상","크록스·샌들 등은 부상 위험이 있어 착용 금지","월 4회 수업(공휴일·5주차 휴강), 4회 미만이면 강습료 조정"],"p":"실내운동화(풋살화 불가)","e":"3층은 별도 탈의실·샤워시설 없음"}],"농구교실":[{"w":"화","i":["대상: 초등학생 2~6학년","특징: 기초 체력 증진과 협동심 배양을 위한 체계적인 볼 핸들링 및 슈팅 교육"],"b":["기초부터 실전 게임까지 즐겁게 배우는 농구","기초단계: 볼과 친숙해지기, 올바른 드리블 및 패스 자세 교정","실전단계: 다양한 슈팅 및 미니 게임","기대효과: 성장판 자극을 통한 키 성장 도움, 단체 운동을 통한 사회성 향상","월 4회 수업(공휴일 휴강), 4회 미만이면 강습료 조정"],"p":"편한 운동복, 실내용 운동화, 개인 물","e":"3층은 별도 탈의실·샤워시설 없음"},{"w":"금","i":["대상: 초등학생 3~6학년, 중학생","특징: 기초 체력 증진과 협동심 배양을 위한 체계적인 볼 핸들링 및 슈팅 교육"],"b":["기초부터 실전 게임까지 즐겁게 배우는 농구","기초단계: 볼과 친숙해지기, 올바른 드리블 및 패스 자세 교정","실전단계: 다양한 슈팅 및 미니 게임","기대효과: 성장판 자극을 통한 키 성장 도움, 단체 운동을 통한 사회성 향상","월 4회 수업(공휴일 휴강), 4회 미만이면 강습료 조정"],"p":"편한 운동복, 실내용 운동화, 개인 물","e":"3층은 별도 탈의실·샤워시설 없음"},{"w":"일","i":["대상: 초등학생, 중학생","특징: 기초 체력 증진과 협동심 배양을 위한 체계적인 볼 핸들링 및 슈팅 교육"],"b":["기초부터 실전 게임까지 즐겁게 배우는 농구","기초단계: 볼과 친숙해지기, 올바른 드리블 및 패스 자세 교정","실전단계: 다양한 슈팅 및 미니 게임","기대효과: 성장판 자극을 통한 키 성장 도움, 단체 운동을 통한 사회성 향상","월 2회 수업(1·3·5주 일요일 휴관), 2회 미만이면 강습료 조정"],"p":"편한 운동복, 실내용 운동화, 개인 물","e":"3층은 별도 탈의실·샤워시설 없음"}],"탁구 개인레슨":[{"w":"월·수","i":["탁구를 통해 유산소 운동 및 스트레스 해소에 도움이 되어 활기찬 생활을 유지할 수 있습니다.","레슨을 통하여 초보자도 탁구를 배울 수 있으며, 기존 회원은 실력을 향상시킬 수 있습니다.","8명 정원의 탁구 개인레슨"],"b":["월 8회 수업(공휴일 휴강), 8회 미만이면 강습료 조정","레슨은 오시는 순서대로 받으며 실력에 맞춰 지도","별도 할인 없음"],"p":"탁구채, 운동화(실내용)","e":"3층은 별도 탈의실·샤워시설 없음"},{"w":"금","i":["탁구를 통해 유산소 운동 및 스트레스 해소에 도움이 되어 활기찬 생활을 유지할 수 있습니다.","레슨을 통하여 초보자도 탁구를 배울 수 있으며, 기존 회원은 실력을 향상시킬 수 있습니다.","개인 레슨"],"b":["월 4회 수업(공휴일 휴강), 4회 미만이면 강습료 조정","레슨은 오시는 순서대로 받으며 실력에 맞춰 지도","별도 할인 없음"],"p":"탁구채, 운동화(실내용)","e":"3층은 별도 탈의실·샤워시설 없음"}],"탁구 오전 1반":[{"w":"","i":["탁구를 통해 유산소 운동 및 스트레스 해소에 도움이 되어 활기찬 생활을 유지할 수 있습니다.","레슨을 통하여 초보자도 탁구를 배울 수 있으며, 기존 회원은 실력을 향상시킬 수 있습니다."],"b":["월·수·금: 단체강습","화·목: 자율탁구(강사 없음)","레슨은 오시는 순서대로 진행되며 각자 실력에 맞추어 부족하거나 원하는 부분을 지도합니다."],"p":"탁구채, 운동화(실내용)","e":"3층은 별도 탈의실·샤워시설 없음"}],"탁구 오전 2반":[{"w":"","i":["탁구를 통해 유산소 운동 및 스트레스 해소에 도움이 되어 활기찬 생활을 유지할 수 있습니다.","레슨을 통하여 초보자도 탁구를 배울 수 있으며, 기존 회원은 실력을 향상시킬 수 있습니다."],"b":["월·수·금: 단체강습","화·목: 자율탁구(강사 없음)","레슨은 오시는 순서대로 진행되며 각자 실력에 맞추어 부족하거나 원하는 부분을 지도합니다."],"p":"탁구채, 운동화(실내용)","e":"3층은 별도 탈의실·샤워시설 없음"}],"탁구 저녁 1반":[{"w":"","i":["저녁탁구 수업입니다.","탁구를 배우고 싶거나 즐기고 싶은 누구나 신청 가능합니다."],"b":["초급·중급으로 운영합니다.","1~3주차: 기초 / 4주차: 게임 방법 및 진행"],"p":"탁구채, 실내운동화","e":"3층은 별도 탈의실·샤워시설 없음"}],"탁구 저녁 2반":[{"w":"","i":["저녁탁구 수업입니다.","탁구를 배우고 싶거나 즐기고 싶은 누구나 신청 가능합니다."],"b":["초급·중급으로 운영합니다.","1~3주차: 기초 / 4주차: 게임 방법 및 진행"],"p":"탁구채, 실내운동화","e":"3층은 별도 탈의실·샤워시설 없음"}]};
+      function detailHtml(n){
+        var v = DETAIL[n]; if(!v) return '';
+        function ul(t, a){ return a.length ? '<div class="pi-s"><b>' + t + '</b><ul>' + a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : ''; }
+        function one(t, x){ return x ? '<div class="pi-s"><b>' + t + '</b><p>' + esc(x) + '</p></div>' : ''; }
+        return '<details class="pi-more"><summary>상세보기</summary>' + v.map(function(d){
+          return '<div class="pi-v">' + (d.w ? '<h4>' + esc(d.w) + '</h4>' : '') + ul('강좌소개', d.i) + ul('강좌내용', d.b) + one('개인준비물', d.p) + one('기타', d.e) + '</div>';
+        }).join('') + '</details>';
+      }
+      function prepOf(p){
+        var n = p.n;
+        if(p.tab === 'gx'){
+          if(n.indexOf('헬스장') === 0) return '';
+          if(n.indexOf('SNPE') === 0) return '교구 별도 준비 (구입처: SNPE 사이트)';
+          if(n.indexOf('폼롤러') === 0) return '운동복';
+          if(n.indexOf('댄스') > -1) return '개인 운동복, 댄스 전용화 또는 전용 실내화';
+          return '개인 운동복, 개인 매트 등 (공용 매트 비치)';
+        }
+        if(p.tab !== 'gym') return '';
+        if(n.indexOf('농구 일일') === 0) return '농구공, 개인 운동복, 실내운동화';
+        if(n.indexOf('배드민턴 일일') === 0) return '개인 라켓·셔틀콕, 개인 운동복, 실내운동화';
+        if(n.indexOf('배드민턴') > -1) return '개인 라켓, 개인 운동복, 실내운동화';
+        if(n.indexOf('탁구') === 0) return '탁구 개인 라켓, 개인 운동복, 실내운동화';
+        return '개인 운동복, 실내운동화';
+      }
+      window.__prep = prepOf;
+      function openProg(only){
+        var area = '', q = '';
+        openSheet('프로그램 정보', '<div class="fd-t">GX · 실내체육관 프로그램</div><div class="chips" id="pi-chips"></div><input type="search" id="pi-q" class="cc-sel" placeholder="프로그램 검색 (예: 요가, 탁구)" aria-label="프로그램 검색"><div id="pi-list" aria-live="polite"></div><div class="sm-foot no-read">센터 홈페이지·온라인 접수 강좌 안내 기준(2026.12.23. 확인). 운영 상황에 따라 바뀔 수 있으니 공지사항을 확인해 주세요. 문의 <a href="tel:029015178">02-901-5178</a> (평일 09:00~18:00)</div>');
+        var list = document.getElementById('pi-list'), chips = document.getElementById('pi-chips');
+        function uniq(a){ var s = {}; return a.filter(function(x){ return !x || s[x] ? false : (s[x] = 1); }); }
+        function draw(){
+          chips.innerHTML = [['','전체'],['2F','GX'],['3F','체육관']].map(function(a){ return '<button type="button" class="chip" data-a="' + a[0] + '" aria-pressed="' + (area === a[0]) + '">' + a[1] + '</button>'; }).join('');
+          var by = {}, names = [];
+          PROGRAMS.forEach(function(p){
+            if(!prepOf(p) || (area && p.fl !== area)) return;
+            if(!by[p.n]){ by[p.n] = []; names.push(p.n); } by[p.n].push(p);
+          });
+          names = names.filter(function(n){ if(only) return n === only; return !q || n.replace(/\s/g,'').toLowerCase().indexOf(q) > -1; });
+          list.innerHTML = names.map(function(n){
+            var g = by[n], p = g[0];
+            var rows = [
+              ['대상·정원', uniq(g.map(function(x){ return (uniq(g.map(function(y){ return y.tl; })).length > 1 ? esc(x.d) + ' ' : '') + esc(x.tl); }))],
+              ['요일·시간', uniq(g.map(function(x){ return esc(x.d) + ' ' + esc(x.t); }))],
+              ['수강료', uniq(g.map(function(x){ var f = x.fee || {}; return (g.length > 1 && uniq(g.map(function(y){ return JSON.stringify(y.fee); })).length > 1 ? esc(x.d) + ' ' : '') + Object.keys(f).map(function(k){ return (k === 'all' ? '' : (k === '어르신' ? '경로 ' : esc(k) + ' ')) + esc(f[k]); }).join('<br>'); }))],
+              ['강사', uniq(g.map(function(x){ return esc(window.__teacher(x)); }))],
+              ['준비물', DETAIL[n] ? [] : [esc(prepOf(p))]]
+            ];
+            return '<details class="tc-card"' + (only || (q && names.length < 3) ? ' open' : '') + '><summary><span class="tc-av" aria-hidden="true">' + p.fl + '</span><span><b>' + esc(n) + '</b><em>' + uniq(g.map(function(x){ return esc(x.tl); })).join(' / ') + '</em></span></summary><div class="tc-body"><table class="pi-tb"><tbody>' +
+              rows.filter(function(r){ return r[1].length; }).map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1].join('<br>') + '</td></tr>'; }).join('') + '</tbody></table>' + detailHtml(n) + '</div></details>';
+          }).join('') || '<div class="fd-none">검색 결과가 없습니다.</div>';
+          if(names.length) list.innerHTML += '<ul class="pi-cm">' + (area !== '2F' ? '<li>3층 체육관은 샤워·탈의시설이 없습니다. (타 층 샤워시설 이용 불가)</li><li>월 지정 횟수(8회·4회)보다 수업이 적은 달은 수강료가 일부 조정됩니다. (오전·저녁 탁구 제외)</li>' : '') + '<li>공휴일과 휴관일(1·3·5주 일요일)은 휴강입니다.</li></ul>';
+        }
+        chips.addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if(b){ only = ''; area = b.dataset.a; draw(); } });
+        document.getElementById('pi-q').addEventListener('input', function(){ only = ''; q = this.value.replace(/\s/g,'').toLowerCase(); draw(); });
+        draw();
+        if(only){ var m = list.querySelector('.pi-more'); if(m) m.open = true; }
+      }
+      window.__openProg = openProg;
+      window.__detailPrep = function(n){ return DETAIL[n] ? DETAIL[n].map(function(d){ return d.p; }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join(' / ') : ''; };
+
+      /* ── 강사 정보 (주간 시간표 자료에서 자동 연결) ── */
+      function openTeacher(){
+        var area = '', q = '';
+        openSheet('강사 정보', '<div class="fd-t">GX · 실내체육관 강습</div><div class="chips" id="tc-chips"></div><input type="search" id="tc-q" class="cc-sel" placeholder="강사 이름 · 프로그램 검색" aria-label="강사 검색"><div id="tc-list" aria-live="polite"></div><div class="sm-foot no-read">주간 시간표 기준입니다. 대체 강습·휴강은 휴강·변경 안내를 확인해 주세요.</div>');
+        var list = document.getElementById('tc-list'), chips = document.getElementById('tc-chips');
+        function draw(){
+          chips.innerHTML = [['','전체'],['2F','GX'],['3F','체육관']].map(function(a){ return '<button type="button" class="chip" data-a="' + a[0] + '" aria-pressed="' + (area === a[0]) + '">' + a[1] + '</button>'; }).join('');
+          var by = {}, names = [];
+          PROGRAMS.forEach(function(p){
+            var t = window.__teacher(p); if(!t || (area && p.fl !== area)) return;
+            t.split(', ').forEach(function(n){ if(!by[n]){ by[n] = []; names.push(n); } by[n].push(p); });
+          });
+          names = names.filter(function(n){ return !q || (n + by[n].map(function(p){ return p.n; }).join('')).replace(/\s/g,'').indexOf(q) > -1; }).sort(function(a,b){ return a.localeCompare(b, 'ko'); });
+          list.innerHTML = names.map(function(n){
+            var seen = {}; var prog = by[n].map(function(p){ return p.n; }).filter(function(x){ return seen[x] ? false : (seen[x] = 1); });
+            return '<details class="tc-card"' + (q ? ' open' : '') + '><summary><span class="tc-av" aria-hidden="true">' + esc(n.charAt(0)) + '</span><span><b>' + esc(n) + ' 강사</b><em>' + esc(prog.join(' · ')) + '</em></span></summary><div class="tc-body">' +
+              by[n].map(function(p){ var s = seatOf(p); return '<div class="tc-row"><span><small>' + p.fl + '</small>' + esc(p.n) + '<br>' + esc(p.d) + ' ' + esc(p.t) + '</span>' + (s ? '<em>' + esc(s) + '</em>' : '') + '</div>'; }).join('') + '</div></details>';
+          }).join('') || '<div class="fd-none">검색 결과가 없습니다.</div>';
+        }
+        chips.addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if(b){ area = b.dataset.a; draw(); } });
+        document.getElementById('tc-q').addEventListener('input', function(){ q = this.value.replace(/\s/g,'').replace(/강사$/,''); draw(); });
+        draw(); loadUsage(draw);
+      }
+
+      var OPEN = { prog: function(){ openProg(); }, teacher: openTeacher, calc: openCalc, manner: openManner, finder: openFinder, faq: openFaq, english: openEnglish, easy: openEasy, lang: openLang };
       document.querySelectorAll('[data-smart]').forEach(function(b){
         b.addEventListener('click', function(){ OPEN[b.dataset.smart](''); });
       });
@@ -2690,5 +3444,330 @@
 
 </script>
 
+<script>
+  /* ══ D-MSG 3.0: 펼침 구조 · 아이콘(Phosphor, MIT License) ══ */
+  (function(){
+var IC={"home": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z\" opacity=\"0.2\"/><path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/></svg>", "info": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M144,176a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176Zm88-48A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128ZM124,96a12,12,0,1,0-12-12A12,12,0,0,0,124,96Z\"/></svg>", "swim": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M132.14,108.12l57.45,57.46C147.85,178.63,119.12,134.49,80,136l38.94-38.95A96,96,0,0,1,132.14,108.12ZM176,48a24,24,0,1,0,24,24A24,24,0,0,0,176,48Z\" opacity=\"0.2\"/><path d=\"M176,104a32,32,0,1,0-32-32A32,32,0,0,0,176,104Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,176,56Zm46.16,129.24a8,8,0,0,1-1,11.26c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.65-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.29,70.32-16.93,96.93-2.49,25.35,13.77,47.24,25.65,79.07-.74A8,8,0,0,1,222.16,185.24ZM34.89,147.42a8,8,0,1,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31,75.79,75.79,0,0,1-19.28,12.06l-53.84-53.82A103.34,103.34,0,0,0,64.24,72H40a8,8,0,0,0,0,16H64.24a87.66,87.66,0,0,1,41.88,10.56L76.49,128.17C63.82,129.35,50.07,134.84,34.89,147.42Zm91.57-33.67,46.13,46.12c-14-.43-26.88-7.39-40.77-14.93-10.75-5.84-22.09-12-34.42-15.05l22.26-22.26A87.14,87.14,0,0,1,126.46,113.75Z\"/></svg>", "gx": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M152,48a24,24,0,1,1-24-24A24,24,0,0,1,152,48Z\" opacity=\"0.2\"/><path d=\"M128,80A32,32,0,1,0,96,48,32,32,0,0,0,128,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,128,32Zm96,72a8,8,0,0,1-8,8H136v26.72l51.15,21.93A8,8,0,0,1,192,168v48a8,8,0,0,1-16,0V173.28l-46.45-19.91L53.35,222a8,8,0,1,1-10.7-11.9L120,140.44V112H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,104Z\"/></svg>", "gym": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M60,195.88h0l.12.12ZM60,60h0a96.43,96.43,0,0,0,0,135.88,96.09,96.09,0,0,0,28-67.94A96.09,96.09,0,0,0,60,60Zm136,0h0a96.43,96.43,0,0,0,0,135.88A96.43,96.43,0,0,0,196,60Zm0,135.88.12.12-.12-.12Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM40.37,136H79.63A87.2,87.2,0,0,1,60,183.83,87.54,87.54,0,0,1,40.37,136ZM136,120V40.37a87.59,87.59,0,0,1,48.68,20.37A103.06,103.06,0,0,0,160.3,120Zm-16,0H95.7A103.06,103.06,0,0,0,71.32,60.74,87.59,87.59,0,0,1,120,40.37Zm-40.37,0H40.37A87.54,87.54,0,0,1,60,72.17,87.2,87.2,0,0,1,79.63,120ZM95.7,136H120v79.63a87.59,87.59,0,0,1-48.68-20.37A103.09,103.09,0,0,0,95.7,136Zm40.3,0h24.3a103.09,103.09,0,0,0,24.38,59.26A87.59,87.59,0,0,1,136,215.63Zm40.37,0h39.26A87.54,87.54,0,0,1,196,183.83,87.2,87.2,0,0,1,176.37,136Zm0-16A87.2,87.2,0,0,1,196,72.17,87.54,87.54,0,0,1,215.63,120Z\"/></svg>", "fit": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M96,64V192a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H88A8,8,0,0,1,96,64Zm96-8H168a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8h24a8,8,0,0,0,8-8V64A8,8,0,0,0,192,56Z\" opacity=\"0.2\"/><path d=\"M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.83c0,.06,0,.11,0,.17s0,.12,0,.17V192Zm32-24H208V88h16Z\"/></svg>", "find": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32Zm16,112L80,176l32-64,64-32Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z\"/></svg>", "faq": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-4-1.08,7.85,7.85,0,0,0-2.53.42L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm-44,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Z\"/></svg>", "use": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,40V208H152V40Z\" opacity=\"0.2\"/><path d=\"M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z\"/></svg>", "lang": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z\" opacity=\"0.2\"/><path d=\"M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z\"/></svg>", "link": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M218.34,119.6,183.6,154.34a46.58,46.58,0,0,1-44.31,12.26c-.31.34-.62.67-.95,1L103.6,202.34A46.63,46.63,0,1,1,37.66,136.4L72.4,101.66A46.6,46.6,0,0,1,116.71,89.4c.31-.34.62-.67,1-1L152.4,53.66a46.63,46.63,0,0,1,65.94,65.94Z\" opacity=\"0.2\"/><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,7.78,8.22H152a8,8,0,0,0,8-7.78A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg>", "enroll": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z\" opacity=\"0.2\"/><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z\"/></svg>", "cal": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z\" opacity=\"0.2\"/><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z\"/></svg>", "clock": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/></svg>", "floor": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z\" opacity=\"0.2\"/><path d=\"M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z\"/></svg>", "map": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z\" opacity=\"0.2\"/><path d=\"M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z\"/></svg>", "car": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M88,176a24,24,0,1,1-24-24A24,24,0,0,1,88,176Zm104-24a24,24,0,1,0,24,24A24,24,0,0,0,192,152ZM162.34,74.34A8,8,0,0,0,156.69,72H44.28a8,8,0,0,0-6.66,3.56L8,120H208Z\" opacity=\"0.2\"/><path d=\"M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Zm48-24H223a32,32,0,0,0-62,0H95a32,32,0,0,0-62,0H16V128H240Z\"/></svg>", "sns": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,200a32,32,0,1,1-32-32A32,32,0,0,1,208,200ZM176,88a32,32,0,1,0-32-32A32,32,0,0,0,176,88Z\" opacity=\"0.2\"/><path d=\"M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z\"/></svg>", "tag": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M237.66,153,153,237.66a8,8,0,0,1-11.31,0L42.34,138.34A8,8,0,0,1,40,132.69V40h92.69a8,8,0,0,1,5.65,2.34l99.32,99.32A8,8,0,0,1,237.66,153Z\" opacity=\"0.2\"/><path d=\"M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z\"/></svg>", "refund": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z\" opacity=\"0.2\"/><path d=\"M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z\"/></svg>", "card": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48H40a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V56A8,8,0,0,0,216,48ZM96,144a24,24,0,1,1,24-24A24,24,0,0,1,96,144Z\" opacity=\"0.2\"/><path d=\"M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z\"/></svg>", "locker": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48V200H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z\" opacity=\"0.2\"/><path d=\"M192,72a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h24A8,8,0,0,1,192,72Zm-8,24H160a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16ZM72,80H96a8,8,0,0,0,0-16H72a8,8,0,0,0,0,16ZM96,96H72a8,8,0,0,0,0,16H96a8,8,0,0,0,0-16ZM224,48V224a8,8,0,0,1-16,0V208H136v16a8,8,0,0,1-16,0V208H48v16a8,8,0,0,1-16,0V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM120,192V48H48V192Zm16,0h72V48H136Z\"/></svg>", "warn": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" opacity=\"0.2\"/><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/></svg>", "week": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z\" opacity=\"0.2\"/><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"/></svg>", "won": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,132c0,19.88-35.82,36-80,36-19.6,0-37.56-3.17-51.47-8.44h0C146.76,156.85,176,142,176,124V96.72h0C212.52,100.06,240,114.58,240,132ZM176,84c0-19.88-35.82-36-80-36S16,64.12,16,84s35.82,36,80,36S176,103.88,176,84Z\" opacity=\"0.2\"/><path d=\"M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z\"/></svg>", "wave": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,70.39v112c-72,59.69-104-56.47-176,3.22v-112C112,13.92,144,130.08,216,70.39Z\" opacity=\"0.2\"/><path d=\"M222.16,177.25a8,8,0,0,1-1,11.25c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.64-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.28,70.32-16.92,96.93-2.48,25.35,13.75,47.24,25.63,79.07-.74A8,8,0,0,1,222.16,177.25Zm-11.27-57c-31.83,26.38-53.72,14.5-79.07.74-26.61-14.43-56.76-30.79-96.93,2.49a8,8,0,0,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.19,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31ZM45.11,79.8c31.83-26.37,53.72-14.49,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.12,47-19.5a8,8,0,1,0-10.22-12.31c-31.83,26.38-53.72,14.5-79.07.74C105.21,50.58,75.06,34.22,34.89,67.5A8,8,0,1,0,45.11,79.8Z\"/></svg>", "list": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,64V192H128V64Z\" opacity=\"0.2\"/><path d=\"M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z\"/></svg>", "ticket": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200,128a32,32,0,0,0,32,32v32a8,8,0,0,1-8,8H96V56H224a8,8,0,0,1,8,8V96A32,32,0,0,0,200,128Z\" opacity=\"0.2\"/><path d=\"M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z\"/></svg>", "phone": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M215.94,182.08A48.33,48.33,0,0,1,168,224,136,136,0,0,1,32,88,48.33,48.33,0,0,1,73.92,40.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L81.32,125a7.93,7.93,0,0,0-.54,7.81c8.27,16.93,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,215.94,182.08Z\" opacity=\"0.2\"/><path d=\"M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z\"/></svg>", "spark": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z\" opacity=\"0.2\"/><path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/></svg>", "mega": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M240,120a40,40,0,0,1-40,40H160V80h40A40,40,0,0,1,240,120Z\" opacity=\"0.2\"/><path d=\"M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z\"/></svg>", "big": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z\" opacity=\"0.2\"/><path d=\"M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z\"/></svg>", "nav": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M234.35,129,152,152,129,234.35a8,8,0,0,1-15.21.27l-65.28-176A8,8,0,0,1,58.63,48.46l176,65.28A8,8,0,0,1,234.35,129Z\" opacity=\"0.2\"/><path d=\"M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z\"/></svg>", "mapt": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M160,72V216L96,184V40Z\" opacity=\"0.2\"/><path d=\"M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z\"/></svg>", "pen": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M221.66,90.34,192,120,136,64l29.66-29.66a8,8,0,0,1,11.31,0L221.66,79A8,8,0,0,1,221.66,90.34Z\" opacity=\"0.2\"/><path d=\"M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM48,163.31l88-88L180.69,120l-88,88H48Zm144-54.62L147.32,64l24-24L216,84.69Z\"/></svg>", "yt": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M226.59,71.53a16,16,0,0,0-9.63-11C183.48,47.65,128,48,128,48s-55.48-.35-89,12.58a16,16,0,0,0-9.63,11C27.07,80.54,24,98.09,24,128s3.07,47.46,5.41,56.47A16,16,0,0,0,39,195.42C72.52,208.35,128,208,128,208s55.48.35,89-12.58a16,16,0,0,0,9.63-10.95c2.34-9,5.41-26.56,5.41-56.47S228.93,80.54,226.59,71.53ZM112,160V96l48,32Z\" opacity=\"0.2\"/><path d=\"M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86.12,12s-54.37.18-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68C73.58,55.82,127.4,56,128.05,56s54.37-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z\"/></svg>", "ig": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M176,32H80A48,48,0,0,0,32,80v96a48,48,0,0,0,48,48h96a48,48,0,0,0,48-48V80A48,48,0,0,0,176,32ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z\" opacity=\"0.2\"/><path d=\"M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm64-84a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z\"/></svg>", "talk": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,124h0a92,92,0,0,1-92,92H48a8,8,0,0,1-8-8V124a92,92,0,0,1,92-92h0A92,92,0,0,1,224,124Z\" opacity=\"0.2\"/><path d=\"M132,24A100.11,100.11,0,0,0,32,124v84a16,16,0,0,0,16,16h84a100,100,0,0,0,0-200Zm0,184H48V124a84,84,0,1,1,84,84Zm12-80a12,12,0,1,1-12-12A12,12,0,0,1,144,128Zm-44,0a12,12,0,1,1-12-12A12,12,0,0,1,100,128Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,188,128Z\"/></svg>", "zap": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M96,240l16-80L48,136,160,16,144,96l64,24Z\" opacity=\"0.2\"/><path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/></svg>", "clip": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z\" opacity=\"0.2\"/><path d=\"M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z\"/></svg>", "caret": "<svg class=\"ph\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z\"/></svg>"};
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var DAYS = ['일','월','화','수','목','금','토'];
+  var NOW = new Date(), D0 = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+  var closedWhy = window.__closedWhy || function(){ return ''; };
+  var home = $('#home'), KAKAO = 'https://pf.kakao.com/_xmWxeMd';
+
+  /* 공단 심볼 · 오늘 상태(상단) */
+  var ci = $('.lm-ci img'), hci = $('#hero-ci'); if(ci && hci) hci.src = ci.src;
+  function todayHours(){
+    var key = NOW.getDay() === 0 ? '일요일' : NOW.getDay() === 6 ? '토요일' : '평일', v = '';
+    $$('.hours .hr').forEach(function(r){
+      var d = $('.hr-d', r), t = $('.hr-t', r);
+      if(d && t && String(d.firstChild.textContent).trim() === key) v = t.textContent.replace(/\s+/g,'');
+    });
+    return v;
+  }
+  var why = closedWhy(D0), hrs = todayHours(), ht = $('#hero-today');
+  if(ht){
+    if(why){ ht.classList.add('off'); ht.innerHTML = '오늘 휴관 <b>' + why + '</b>'; }
+    else ht.innerHTML = '오늘 정상 운영 <b>' + hrs + '</b>';
+  }
+
+  /* 아이콘 교체 */
+  var NAV = {home:['home','홈'], course:['ticket','잔여석'], info:['info','이용안내'], swim:['swim','1F 수영'], gx:['gx','2F GX·헬스'], gym:['gym','3F 체육관']};
+  $$('nav button').forEach(function(b){ var n = NAV[b.dataset.p]; b.innerHTML = '<span class="ni">' + IC[n[0]] + '</span><span>' + n[1] + '</span>'; });
+  function swapSvg(node, key){ var s = node && node.querySelector('svg'); if(s) s.outerHTML = IC[key]; }
+  swapSvg($('[data-smart="finder"]'),'find'); swapSvg($('[data-smart="faq"]'),'faq'); swapSvg($('.sm-tile[data-goto="course"]'),'ticket'); swapSvg($('[data-smart="lang"]'),'lang');
+  $$('.cb-ic,.ft-ic').forEach(function(n){ n.innerHTML = IC.phone; });
+  swapSvg($('.smart .hic'),'spark'); swapSvg($('#bigcta'),'big');
+  swapSvg($('.sn-blog'),'pen'); swapSvg($('.sn-video'),'yt'); swapSvg($('.sn-photo'),'ig'); swapSvg($('.sn-talk'),'talk');
+  swapSvg($('.lm-ic'),'floor');
+  var mp = $$('.maps a'); if(mp[0]) swapSvg(mp[0],'nav'); if(mp[1]) swapSvg(mp[1],'mapt');
+  var sh = $('.smart h2'); if(sh) sh.textContent = '무엇이 궁금하세요?';
+
+  /* 상단 제목띠 */
+  var BAND = {course:['잔여','강좌 · 잔여석','프로그램별 요일 · 시간 · 남은 자리'], info:['i','이용 안내','할인 · 환불 · 회원카드 · 사물함'], swim:['1F','수영','강습 · 수강료 · 자유수영'], gx:['2F','GX · 헬스','요가 · 댄스 · 헬스장'], gym:['3F','실내체육관','배드민턴 · 탁구 · 농구 · 풋살']};
+  var band = el('div','band'); $('.hero').appendChild(band);
+  function drawBand(){
+    var k = ['course','info','swim','gx','gym'].filter(function(x){ return document.body.classList.contains('t-' + x); })[0];
+    if(k) band.innerHTML = '<span class="band-b">' + BAND[k][0] + '</span><span><b>' + BAND[k][1] + '</b><em>' + BAND[k][2] + '</em></span>';
+  }
+  new MutationObserver(drawBand).observe(document.body, {attributes:true, attributeFilter:['class']}); drawBand();
+
+  function card(sec, title){ return $$('#' + sec + ' > .card').filter(function(c){ var h = $('.card-head h2', c); return h && h.textContent.trim() === title; })[0]; }
+
+  /* ── 주차: 큰 숫자 ── */
+  var pc = card('home','주차 안내');
+  if(pc){
+    var pb = $('.card-body', pc), note = $('.note', pb);
+    pb.innerHTML = '<div class="park">' +
+      '<div class="pk hi"><b>3<small>시간</small></b><span>1개 프로그램 무료</span></div>' +
+      '<div class="pk hi"><b>6<small>시간</small></b><span>2개 프로그램 수강 시</span></div>' +
+      '<div class="pk"><b>30<small>분</small></b><span>일반 차량 회차 무료</span></div>' +
+      '<div class="pk"><b>100<small>원</small></b><span>초과 시 5분당</span></div>' +
+      '<div class="pk"><b>42<small>면</small></b><span>지하 1·2층</span></div>' +
+      '<div class="pk"><b>2<small>면</small></b><span>전기차 충전 · 1층</span></div></div>' +
+      '<div class="note" style="margin:0 0 8px">프로그램 이용자 무료는 <strong>1일 1회</strong> 한정입니다. 일반 차량은 무인 정산입니다.</div>';
+    if(note) pb.appendChild(note);
+  }
+
+  /* ── 층별: 건물 단면 ── */
+  var fc = card('home','층별 안내');
+  if(fc){
+    var fl = $('.floors', fc);
+    var row = function(go, f, n, ic){ return '<button type="button" class="lv" data-goto="' + go + '"><i>' + f + '</i><b>' + n + '</b>' + IC[ic] + '</button>'; };
+    fl.className = 'bld';
+    fl.innerHTML = '<span class="roof"></span>' + row('gym','3F','실내체육관','gym') + row('gx','2F','헬스장 · GX실','gx') + row('swim','1F','수영장 · 안내데스크','swim') +
+      '<span class="ground"></span><div class="lv under"><i>B1·B2</i><b>주차장 42면</b>' + IC.car + '</div>';
+  }
+
+  /* ── 자유수영: 평일 · 토 · 일 ── */
+  var fs = card('swim','자유수영');
+  if(fs){
+    var body = $('.card-body', fs), scrolls = $$('.scroll', body);
+    if(scrolls.length === 3){
+      var rows = function(sc){ return $$('tbody tr', sc); };
+      var weekend = function(sc){ return '<div class="fs-grid">' + rows(sc).map(function(tr){
+        var td = tr.children, off = td[1].textContent.indexOf('정비') > -1;
+        return '<div class="fs-t' + (off ? ' off' : '') + '"><b>' + td[0].textContent.slice(0,5) + '</b><em>' + (off ? '정비' : '자유수영') + '</em></div>'; }).join('') + '</div>'; };
+      var weekday = function(sc){ return rows(sc).map(function(tr){
+        var td = tr.children;
+        if(td.length < 3) return '<div class="fs-warn">' + esc(td[0].textContent) + '요일 : ' + esc(td[1].textContent) + '</div>';
+        var time = td[1].childNodes[0].textContent, tk = $('span', td[1]);
+        return '<div class="fs-s"><div><em>' + esc(td[0].textContent) + '</em><b>' + esc(time) + '</b></div><span>정원 ' + esc(td[2].textContent) + '<br>' + esc(tk ? tk.textContent : '') + '</span></div>'; }).join(''); };
+      var feeNotes = $$('.note', body).filter(function(n){ return n.textContent.indexOf('요금') > -1; });
+      var VIEW = [['평일', weekday(scrolls[0]) + (feeNotes[0] ? feeNotes[0].outerHTML : '')],
+                  ['토요일', weekend(scrolls[1]) + (feeNotes[1] ? feeNotes[1].outerHTML : '')],
+                  ['일요일 2·4주', weekend(scrolls[2]) + (feeNotes[1] ? feeNotes[1].outerHTML : '')]];
+      var box = el('div'), cur = NOW.getDay() === 6 ? 1 : NOW.getDay() === 0 ? 2 : 0;
+      var draw = function(){
+        box.innerHTML = '<div class="seg">' + VIEW.map(function(v, i){ return '<button type="button" aria-pressed="' + (i === cur) + '" data-i="' + i + '">' + v[0] + '</button>'; }).join('') + '</div>' + VIEW[cur][1];
+      };
+      box.addEventListener('click', function(e){ var b = e.target.closest('[data-i]'); if(b){ cur = +b.dataset.i; draw(); } });
+      draw();
+      body.insertBefore(box, $('h3', body));
+      $$('h3', body).forEach(function(h){ h.classList.add('src-hide'); });
+      scrolls.forEach(function(s){ s.classList.add('src-hide','fs-src'); });
+      feeNotes.forEach(function(n){ n.classList.add('src-hide'); });
+    }
+  }
+
+  /* ── 휴관일 달력 ── */
+  var calCard = el('div','card', '<div class="card-head"><h2>휴관일 달력</h2><div class="hsub">·</div></div><div class="card-body"><div id="cal"></div></div>');
+  var off = 0;
+  function drawCal(){
+    var m = new Date(D0.getFullYear(), D0.getMonth() + off, 1), y = m.getFullYear(), mo = m.getMonth();
+    var last = new Date(y, mo + 1, 0).getDate(), h = DAYS.map(function(d){ return '<i>' + d + '</i>'; }).join(''), list = [];
+    for(var i = 0; i < m.getDay(); i++) h += '<span class="e"></span>';
+    for(var d = 1; d <= last; d++){
+      var dt = new Date(y, mo, d), w = closedWhy(dt);
+      if(w) list.push('<li><span>' + (mo+1) + '월 ' + d + '일 (' + DAYS[dt.getDay()] + ')</span><b>' + esc(w) + '</b></li>');
+      h += '<span class="' + (w ? 'x' : '') + (+dt === +D0 ? ' t' : '') + '">' + d + '</span>';
+    }
+    $('#cal', calCard).innerHTML = '<div class="cal-h"><button type="button" data-m="-1" aria-label="이전 달"' + (off <= 0 ? ' disabled' : '') + '>‹</button><span>' + y + '년 ' + (mo+1) + '월</span><button type="button" data-m="1" aria-label="다음 달"' + (y >= 2027 && mo === 11 ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="cal">' + h + '</div><ul class="cal-list">' + list.join('') + '</ul>';
+  }
+  calCard.addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(b){ off += +b.dataset.m; drawCal(); } });
+  drawCal();
+  (function(){
+    var t = new Date(D0), found = [];
+    for(var i = 0; i < 120 && found.length < 2; i++){ t.setDate(t.getDate() + 1); if(closedWhy(t)) found.push((t.getMonth()+1) + '/' + t.getDate()); }
+    $('.hsub', calCard).textContent = '다음 휴관 ' + found.join(' · ');
+  })();
+
+  /* ── 지금 진행 중 · 다음 프로그램 ── */
+  var nowBox = el('div','now');
+  function mins(s){ var p = s.split(':'); return +p[0] * 60 + +p[1]; }
+  function drawNow(){
+    var n = new Date(), day = n.getDay(), m = n.getHours() * 60 + n.getMinutes();
+    var h = '<div class="now-h"><b>' + (why ? '오늘은 휴관일' : '오늘의 프로그램') + '</b><span>' + (n.getMonth()+1) + '.' + n.getDate() + ' (' + DAYS[day] + ')</span></div>';
+    if(why){ nowBox.innerHTML = h + '<div class="now-none">' + esc(why) + ' 휴관입니다. 아래 「휴관일 달력」에서 일정을 확인해 주세요.</div>'; return; }
+    var list = (window.__PROGRAMS || []).filter(function(p){ return p.dd.indexOf(day) > -1; });
+    var on = [], next = [];
+    list.forEach(function(p){ var t = p.t.split('~'); if(mins(t[0]) <= m && m < mins(t[1])) on.push(p); else if(mins(t[0]) > m) next.push(p); });
+    next.sort(function(a,b){ return mins(a.t) - mins(b.t); });
+    var item = function(p){ return '<button type="button" class="now-i" data-goto="' + p.tab + '"><i>' + p.fl + '</i><span>' + esc(p.n) + '</span><em>' + p.t + '</em></button>'; };
+    var block = function(label, arr, none){ return '<div class="now-l">' + label + '</div>' + (arr.length ? arr.slice(0,2).map(item).join('') + (arr.length > 2 ? '<div class="now-more">외 ' + (arr.length - 2) + '개</div>' : '') : '<div class="now-none">' + none + '</div>'); };
+    nowBox.innerHTML = h + block('지금 진행 중', on, '진행 중인 강습이 없어요') + block('다음 프로그램', next, '오늘 남은 강습이 없어요') +
+      '<div class="now-foot">강습 시간표 기준입니다. 휴강·변경 안내가 있으면 그 내용이 우선합니다.</div>';
+  }
+  drawNow(); setInterval(drawNow, 60000);
+
+  /* ── 휴강 · 변경 안내 (notice.json 의 changes) ── */
+  var alertBox = el('div','alert-b', IC.mega + '<div><b>등록된 휴강·변경 안내가 없습니다</b><p><a href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡 채널</a>을 추가하면 알림을 받을 수 있어요.</p></div>');
+  fetch('notice.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(n){
+    var iso = D0.getFullYear() + '-' + String(D0.getMonth()+1).padStart(2,'0') + '-' + String(D0.getDate()).padStart(2,'0');
+    var list = (n.changes || []).filter(function(c){ return c && c.title && (!c.date || c.date >= iso); });
+    if(!list.length) return;
+    alertBox.classList.add('on');
+    alertBox.innerHTML = IC.mega + '<div><b>휴강·변경 안내 ' + list.length + '건</b>' + list.map(function(c){
+      var d = c.date ? (+c.date.slice(5,7)) + '/' + (+c.date.slice(8,10)) + ' ' : '';
+      return '<p><strong>' + d + esc(c.title) + '</strong>' + (c.desc ? '<br>' + esc(c.desc) : '') + '</p>'; }).join('') + '</div>';
+  }).catch(function(){});
+
+  /* ── 펼침 카드 만들기 ── */
+  var META = {   /* 제목: [아이콘, 닫힌 상태 요약] */
+    '바로가기':['link','센터 · 공단 홈페이지'], '이달의 접수 안내':['enroll',null], '센터 이용시간':['clock','평일 06~22 · 토 06~18 · 일 09~18'],
+    '층별 안내':['floor','3F 체육관 · 2F GX·헬스 · 1F 수영'], '찾아가는 방법':['map','마들로 805 · 지도 앱 열기'], '주차 안내':['car','프로그램 이용자 3시간 무료'],
+    '공단 SNS 채널':['sns','블로그 · 유튜브 · 인스타 · 카카오톡'], '휴관일 달력':['cal',null],
+    '1층 수영':['info','준비물 · 정원 · 반 구분 · 문의'], '강습 시간표':['week','새벽 06:00 ~ 밤 21:50'], '수강료':['won','성인 월·수·금 48,400원'], '자유수영':['wave','평일 13·19시 / 주말 06~17시'],
+    'GX 프로그램 · 수강료':['list','준비물 · 전체 수강료 표'], 'GX 주간 시간표':['week','요일을 골라 시간 순서로 보기'], '2층 헬스장':['fit','성인 44,000원 · 하루 3시간'],
+    '3층 실내체육관':['info','준비물 · 휴관 · 문의'], '일반 프로그램 · 수강료':['list','배드민턴 · 풋살 · 농구 · 탁구'], '주간 시간표':['week','강습 · 일일입장 · 대관'], '일일입장':['ticket','농구 4,000원 · 배드민턴 2,000원부터'],
+    '대관 안내':['cal','토 · 일 13:00~15:00 · 사전 예약 단체'],
+    '수강료 할인 대상':['tag','최대 50% 감면'], '환불 안내':['refund','개강 전 · 후 환불 기준'], '회원카드':['card','발급 · 입장 · 분실 재발급'], '사물함':['locker','월 5,500원부터'], '유의 사항':['warn','양도 불가 · 온라인 접수']
+  };
+  function retitle(sec, from, to){ var c = card(sec, from); if(c) $('.card-head h2', c).textContent = to; }
+  retitle('gx','2층 GX 프로그램','GX 프로그램 · 수강료'); retitle('gym','일반 프로그램','일반 프로그램 · 수강료');
+  var uid = 0;
+  function accordion(c){
+    var head = $('.card-head', c), bodyEl = $('.card-body', c); if(!head || !bodyEl) return;
+    var h2 = $('h2', head), title = h2.textContent.trim(), m = META[title] || ['clip',''];
+    var sub = $('.hsub', head) || el('div','hsub');
+    if(m[1] != null) sub.textContent = m[1];
+    var tx = el('div','a-tx'); tx.appendChild(h2); tx.appendChild(sub);
+    head.innerHTML = ''; head.appendChild(el('span','a-ic', IC[m[0]])); head.appendChild(tx); head.appendChild(el('span','caret', IC.caret));
+    var id = 'acc' + (++uid);
+    head.setAttribute('role','button'); head.setAttribute('tabindex','0'); head.setAttribute('aria-expanded','false'); head.setAttribute('aria-controls', id);
+    var p = el('div','acc-p'), i = el('div','acc-i'); p.id = id;
+    i.appendChild(bodyEl); i.appendChild(el('button','acc-close', IC.caret.replace('class="ph"','class="ph" style="transform:rotate(180deg)"') + ' 접기'));
+    $('.acc-close', i).type = 'button';
+    p.appendChild(i); c.appendChild(p); c.classList.add('acc');
+    head.addEventListener('click', function(){ setOpen(c, !c.classList.contains('open')); });
+    head.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); head.click(); } });
+    $('.acc-close', i).addEventListener('click', function(){ setOpen(c, false); if(c.getBoundingClientRect().top < 0) c.scrollIntoView({behavior:'smooth'}); head.focus({preventScroll:true}); });
+  }
+  function setOpen(c, on){ c.classList.toggle('open', on); $('.card-head', c).setAttribute('aria-expanded', String(on)); }
+
+  /* 오늘 안내 카드는 상단 「오늘의 프로그램」과 달력으로 대체 (내부 값은 유지) */
+  var old = card('home','오늘 안내'); if(old) old.classList.add('src-hide');
+
+  /* ── 홈 배치 ── */
+  function grp(t){ return el('h3','grp', t); }
+  var smart = $('.smart', home), big = $('#bigcta');
+  var seatBox = el('div','seatsum'); seatBox.id = 'seatsum';
+  var order = [alertBox, seatBox, smart,
+    grp('센터 정보'), card('home','센터 이용시간'), card('home','층별 안내'), card('home','주차 안내'), card('home','찾아가는 방법'),
+    grp('이번 달 일정'), card('home','이달의 접수 안내'), calCard, nowBox,
+    grp('바로가기'), card('home','바로가기'), card('home','공단 SNS 채널'), big];
+  order.forEach(function(n){ if(n) home.appendChild(n); });
+
+  /* ── 층별 · 이용안내 배치 ── */
+  function strip(html){ return el('div','strip', IC.warn + '<span>' + html + '</span>'); }
+  function arrange(sec, groups){
+    var s = $('#' + sec), jump = el('div','jump');
+    s.appendChild(jump);
+    groups.forEach(function(g){
+      if(g.nodeType){ s.appendChild(g); return; }
+      var c = card(sec, g[0]); if(!c) return;
+      s.appendChild(c);
+      var b = el('button','', g[1]); b.type = 'button';
+      b.addEventListener('click', function(){ setOpen(c, true); setTimeout(function(){ c.scrollIntoView({behavior:'smooth', block:'start'}); }, 60); });
+      jump.appendChild(b);
+    });
+  }
+  arrange('info', [['수강료 할인 대상','할인'],['환불 안내','환불'],['회원카드','회원카드'],['사물함','사물함'],['유의 사항','유의 사항']]);
+  arrange('swim', [['강습 시간표','시간표'],['수강료','수강료'],['자유수영','자유수영'],['1층 수영','준비물·문의']]);
+  arrange('gx', [strip('환경정비 12:00~14:00에는 GX실·헬스장 출입이 불가합니다.'), ['GX 주간 시간표','시간표'],['GX 프로그램 · 수강료','수강료'],['2층 헬스장','헬스장']]);
+  arrange('gym', [strip('실내체육관에는 탈의실과 샤워장이 없습니다.'), ['주간 시간표','시간표'],['일일입장','일일입장'],['대관 안내','대관'],['일반 프로그램 · 수강료','수강료'],['3층 실내체육관','준비물·문의']]);
+  /* 카드 안의 같은 경고문은 띠로 대신 */
+  $$('#gym .card-body .note, #gx .card-body .note').forEach(function(n){ if(/탈의실과 샤워장|게이트 출입이 불가/.test(n.textContent)) n.classList.add('src-hide'); });
+  $$('#gym .card-body > div, #gx .card-body > div').forEach(function(n){ if(/^\s*(실내체육관에는 탈의실|12:00 ~ 14:00 환경정비)/.test(n.textContent)) n.classList.add('src-hide'); });
+
+  $$('section > .card').forEach(function(c){ if(!c.classList.contains('smart') && !c.classList.contains('src-hide')) accordion(c); });
+  ['GX 주간 시간표','주간 시간표'].forEach(function(t, i){ var c = card(i ? 'gym' : 'gx', t) || $$('#' + (i ? 'gym' : 'gx') + ' .acc').filter(function(x){ return $('h2',x).textContent === t; })[0]; if(c) setOpen(c, true); });
+
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-goto]'); if(b && window.__show) window.__show(b.getAttribute('data-goto'), true); });
+  window.dispatchEvent(new Event('resize'));
+
+  /* 스크롤 등장 효과 (동작 줄이기 설정이면 끔) */
+  if('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var els = $$('.now, .alert-b, section > .card, footer.page');
+    document.documentElement.classList.add('rv');
+    var io = new IntersectionObserver(function(ents){
+      var k = 0;
+      ents.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var t = e.target; io.unobserve(t);
+        t.style.transitionDelay = Math.min(k++, 5) * 60 + 'ms'; t.classList.add('in');
+        setTimeout(function(){ t.classList.remove('rv-i','in'); t.style.transitionDelay = ''; }, 1100);
+      });
+    }, {threshold:0.02});
+    els.forEach(function(x){ x.classList.add('rv-i'); io.observe(x); });
+  }
+
+  })();
+</script>
+
+
+<script>
+  /* ══ D-MSG 4.0: 강좌 · 잔여석 (usage.json · 등록 인원 집계값만 사용) ══ */
+  (function(){
+    var P = (window.__PROGRAMS || []).filter(function(p){ return !p.free; });
+    var sec = document.getElementById('cs-body'), sum = document.getElementById('seatsum');
+    var FL = {'1F':'수영','2F':'GX','3F':'체육관'};
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function phone(t){ return t.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1-$2-$3'); }
+    function left(data, p){
+      var hit = ((data && data.classes) || []).filter(function(c){ return c.name === p.n && c.days === p.d && p.t.indexOf(c.time) === 0; })[0];
+      if(!hit || hit.cap === '' || hit.reg === '' || hit.cap == null || hit.reg == null) return null;
+      var n = Number(hit.cap) - Number(hit.reg);
+      return isFinite(n) ? {n:Math.max(n,0), cap:Number(hit.cap)} : null;
+    }
+    function badge(x){
+      if(!x) return '<span class="sb na">전화 확인</span>';
+      if(x.n === 0) return '<span class="sb full">마감</span>';
+      return '<span class="sb ' + (x.n <= 2 ? 'warn' : 'ok') + '">' + (x.n <= 2 ? '마감 임박 ' : '잔여 ') + x.n + '석</span>';
+    }
+    window.__seatText = function(data, p){ var x = left(data, p); return !x ? '' : x.n === 0 ? '마감' : x.n <= 2 ? '마감 임박 · ' + x.n + '석' : '잔여 ' + x.n + '석'; };
+    var data = null, fl = '', only = false, q = '', opened = {};
+    function asof(){
+      if(!data || !(data.classes || []).length) return '잔여석 정보는 <b>준비 중</b>입니다. 센터로 문의해 주세요.';
+      var d = String(data.asOf || '').split('-');
+      return esc(data.classMonth || '') + ' 수강 · ' + (d.length === 3 ? +d[1] + '월 ' + +d[2] + '일' : '') + ' 기준<br>접수 상황에 따라 달라질 수 있습니다(실시간 아님).';
+    }
+    function summary(){
+      if(!sum) return;
+      sum.innerHTML = '<h2>강좌 · 잔여석</h2><p>' + asof() + '</p><div class="ss-g">' + ['1F','2F','3F'].map(function(f){
+        var list = P.filter(function(p){ return p.fl === f; }), known = 0, open = 0;
+        list.forEach(function(p){ var x = left(data, p); if(x){ known++; if(x.n > 0) open++; } });
+        return '<button type="button" data-cs="' + f + '">' + f + ' ' + FL[f] + '<b>' + (known ? open : list.length) + '</b><em>' + (known ? '자리 있는 시간대' : '개설 시간대') + '</em></button>';
+      }).join('') + '</div>';
+    }
+    sec.innerHTML = '<div id="cs-top"></div><div class="cs-chips">' + [['','전체'],['1F','수영'],['2F','GX'],['3F','체육관']].map(function(a){ return '<button type="button" data-f="' + a[0] + '">' + a[1] + '</button>'; }).join('') +
+      '</div><div class="cs-tools"><input type="search" id="cs-q" placeholder="프로그램·요일·강사 검색" aria-label="강좌 검색"><button type="button" class="cs-open" aria-pressed="false">자리 있는 강좌</button></div><div id="cs-list" aria-live="polite"></div>';
+    function draw(){
+      document.getElementById('cs-top').innerHTML = (data && data.sample ? '<div class="cs-sample">화면 확인용 예시 숫자입니다 (실제 잔여석 아님)</div>' : '') + '<p class="cs-asof">' + asof() + '</p>';
+      sec.querySelectorAll('[data-f]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.f === fl)); });
+      var groups = {}, order = [];
+      P.forEach(function(p){
+        if(fl && p.fl !== fl) return;
+        if(q && (p.n + ' ' + p.d + ' ' + p.t + ' ' + window.__teacher(p)).replace(/\s/g,'').toLowerCase().indexOf(q) < 0) return;
+        var x = left(data, p); if(only && !(x && x.n > 0)) return;
+        var k = p.fl + p.n; if(!groups[k]){ groups[k] = []; order.push(k); } groups[k].push({p:p, x:x});
+      });
+      document.getElementById('cs-list').innerHTML = order.map(function(k){
+        var g = groups[k], p = g[0].p, known = g.filter(function(r){ return r.x; }), total = known.reduce(function(a,r){ return a + r.x.n; }, 0);
+        var head = !known.length ? '<span class="sb na">전화 확인</span>' : total > 0 ? '<span class="sb ok">잔여 ' + total + '석</span>' : known.length === g.length ? '<span class="sb full">마감</span>' : '<span class="sb na">일부 확인</span>';
+        var fees = Object.keys(p.fee || {}).map(function(t){ return (t === 'all' ? '' : esc(t) + ' ') + esc(p.fee[t]); }).join(' · ');
+        return '<div class="cs-item' + (opened[k] ? ' open' : '') + '"><button type="button" class="cs-head" data-k="' + esc(k) + '" aria-expanded="' + !!opened[k] + '"><span class="cs-fl">' + p.fl + '</span><span class="nm">' + esc(p.n) + '<em>' + g.length + '개 시간대 · 눌러서 보기</em></span>' + head + '</button><div class="cs-more">' +
+          g.map(function(r){ return '<div class="cs-row"><div>' + esc(r.p.d) + ' ' + esc(r.p.t) + (window.__teacher(r.p) || r.x ? '<small>' + [window.__teacher(r.p) ? '강사 ' + esc(window.__teacher(r.p)) : '', r.x ? '정원 ' + r.x.cap + '명' : ''].filter(Boolean).join(' · ') + '</small>' : '') + '</div>' + badge(r.x) + '</div>'; }).join('') +
+          '<div class="cs-info">대상 ' + esc(p.tl) + '<br>수강료 ' + fees + (p.unit ? ' (' + esc(p.unit) + ')' : '') + (window.__prep && window.__prep(p) ? '<br>준비물 ' + esc((window.__detailPrep && window.__detailPrep(p.n)) || window.__prep(p)) : '') + '</div>' + (window.__prep && window.__prep(p) ? '<button type="button" class="cs-detail" data-n="' + esc(p.n) + '">상세보기</button>' : '') + '<button type="button" class="cc-from" data-cfl="' + p.fl + '" data-n="' + esc(p.n) + '" data-d="' + esc(g[0].p.d) + '">수강료 계산</button><div class="cs-act"><a href="tel:' + p.tel + '">전화 ' + phone(p.tel) + '</a><a class="go" href="https://www.dobongsiseol.or.kr/index_msport.html" target="_blank" rel="noopener">온라인 접수</a></div></div></div>';
+      }).join('') || '<div class="fd-none">조건에 맞는 강좌가 없어요.</div>';
+    }
+    sec.addEventListener('click', function(e){
+      var b;
+      if(b = e.target.closest('.cs-detail')){ window.__openProg(b.dataset.n); }
+      else if(b = e.target.closest('.cc-from')){ window.__openCalc({fl:b.dataset.cfl, n:b.dataset.n, d:b.dataset.d}); }
+      else if(b = e.target.closest('[data-f]')){ fl = b.dataset.f; draw(); }
+      else if(b = e.target.closest('.cs-open')){ only = !only; b.setAttribute('aria-pressed', String(only)); draw(); }
+      else if(b = e.target.closest('.cs-head')){ var k = b.dataset.k; opened[k] = !opened[k]; b.parentNode.classList.toggle('open', opened[k]); b.setAttribute('aria-expanded', String(opened[k])); }
+    });
+    document.getElementById('cs-q').addEventListener('input', function(){ q = this.value.replace(/\s/g,'').toLowerCase(); draw(); });
+    if(sum) sum.addEventListener('click', function(e){ var b = e.target.closest('[data-cs]'); if(b){ fl = b.dataset.cs; draw(); window.__show('course', true); } });
+    function all(){ summary(); draw(); }
+    all();
+    fetch('usage.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(u){ data = u; all(); }).catch(function(){});
+  })();
+</script>
 </body>
 </html>
