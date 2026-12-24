@@ -1,5 +1,5 @@
 /* 온라인이면 항상 최신, 연결이 끊기면 마지막으로 본 화면 */
-var C='dmsg-v21';
+var C='dmsg-v22';
 self.addEventListener('install',function(){ self.skipWaiting(); });
 self.addEventListener('activate',function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(n){return n!==C;}).map(function(n){return caches.delete(n);})); }).then(function(){ return self.clients.claim(); })); });
 self.addEventListener('fetch',function(e){
