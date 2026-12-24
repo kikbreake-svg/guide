@@ -1928,7 +1928,6 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
           <button class="sm-tile" data-smart="faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.6.9c0 1.6-2.2 1.9-2.2 3"/><path d="M12 15.6v.01"/></svg><b>자주 묻는<br>질문</b><span>주차·환불·휴관 등 바로 답변</span></button>
           <button class="sm-tile" data-smart="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>쉬운 말 ·<br>English</b><span>읽어주기(음성) 지원</span></button>
         </div>
-        <div class="sm-ai" id="smart-ai"></div>
       </div>
     </div>
 
@@ -3242,10 +3241,6 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
       var usage = null, usageTried = false;
 
       function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-      function aiNote(en){
-        if(en) return CFG.reviewed ? 'Translated with AI and reviewed by center staff.' : 'Translated with AI · staff review in progress.';
-        return CFG.reviewed ? 'AI로 작성한 뒤 담당자가 검수한 안내입니다.' : 'AI로 작성한 초안입니다 · 담당자 검수 진행 중';
-      }
 
       /* ── 시트(전체 화면 창) ── */
       var sheet = document.getElementById('sheet'), shBody = document.getElementById('sh-body'),
@@ -3396,7 +3391,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
         var html = '<form class="sm-search" id="faq-form" role="search"><input id="faq-in" type="search" placeholder="예: 주차, 환불, 이번 주 일요일" autocomplete="off" aria-label="질문 검색"><button type="submit">찾기</button></form>' +
           '<div class="chips no-read" id="faq-pop">' + POPULAR.map(function(p){ return '<button type="button" class="chip" data-p="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div>' +
           '<div id="faq-out" aria-live="polite"></div>' +
-          '<div class="sm-foot no-read">' + aiNote(false) + '<br>찾는 내용이 없거나 실제와 다르면 <a href="tel:029015170">종합안내 02-901-5170~1</a>로 알려 주세요.</div>';
+          '<div class="sm-foot no-read">' + '찾는 내용이 없거나 실제와 다르면 <a href="tel:029015170">종합안내 02-901-5170~1</a>로 알려 주세요.</div>';
         openSheet('자주 묻는 질문', html);
         var inp = document.getElementById('faq-in'), out = document.getElementById('faq-out');
         function run(){
@@ -3526,8 +3521,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
           '<dt>Address</dt><dd>805 Madeul-ro, Dobong-gu, Seoul</dd>' +
           '<dt>Contact</dt><dd><a href="tel:029015170">+82-2-901-5170</a> (Korean)</dd>' +
           '</dl>' +
-          '<div class="en-other no-read"><b>Other languages</b><br>Use your browser’s translate feature: Chrome ⋮ → Translate · Samsung Internet ≡ → Translate · Safari aA → Translate Website.</div>' +
-          '<div class="sm-foot no-read">' + aiNote(true) + '</div>';
+          '<div class="en-other no-read"><b>Other languages</b><br>Use your browser’s translate feature: Chrome ⋮ → Translate · Samsung Internet ≡ → Translate · Safari aA → Translate Website.</div>';
         openSheet('English Guide', html, 'en-US');
       }
       function openEasy(){
@@ -3542,7 +3536,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
           '<li><b>3층 체육관</b><br>탈의실과 샤워실이 없어요.</li>' +
           '<li><b>회원카드를 잃어버리면</b><br>1층 안내데스크에서 1,000원을 내고 다시 받아요.</li>' +
           '<li><b>궁금하면 전화하세요</b><br><a href="tel:029015170">02-901-5170</a></li>' +
-          '</ul><div class="sm-foot no-read">' + aiNote(false) + '</div>';
+          '</ul>';
         openSheet('쉬운 말 안내', html);
       }
       function openLang(){
@@ -3759,7 +3753,6 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
       document.querySelectorAll('#home-pop .chip').forEach(function(c){
         c.addEventListener('click', function(){ openFaq(c.dataset.p); });
       });
-      var aiN = document.getElementById('smart-ai'); if(aiN) aiN.textContent = aiNote(false);
       window.__find = function(){ openFaq(''); shTitle.textContent='무엇이 궁금하세요?'; };
       window.__dm = {search:search, parseDate:parseDate, dateAnswer:dateAnswer, openSheet:openSheet};
     })();
