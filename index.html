@@ -2570,7 +2570,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
           소비자분쟁해결기준(공정거래위원회 고시 제2022-25호)에 따라 환불합니다.<br>
           환불은 인터넷 및 방문 신청만 가능합니다. <strong>전화 환불은 불가</strong>합니다.
         </div>
-        <div class="note warn">신규접수일부터는 <b>개강 전에도 강습료의 10%</b>가 공제됩니다.</div>
+        <div class="note warn">신규접수일부터는 <b>개강 전에도 강습료의 <span class="nw">10%가</span></b> 공제됩니다.</div>
       </div>
     </div>
 
@@ -3461,7 +3461,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
                grp('② 언제가 좋으세요? (여러 개 선택)', 'tm', TM) +
                grp('③ 운동 목적은요? (여러 개 선택)', 'pu', PU) +
                '<div id="fd-out" aria-live="polite"></div>' +
-               '<div class="sm-foot no-read">선택한 조건에 맞는 프로그램을 시간표에서 골라 보여 드립니다(선택 내용은 저장되지 않음).<br>수강료는 월 기준이며 할인은 「이용 안내」를 확인해 주세요. 접수는 <a href="' + CFG.site + '" target="_blank" rel="noopener">센터 홈페이지</a>에서 가능합니다.</div>';
+               '<ul class="fine no-read"><li>선택한 조건에 맞는 프로그램을 시간표에서 골라 보여 드립니다.</li><li>선택한 내용은 저장되지 않습니다.</li><li>수강료는 월 기준이며, 할인은 「이용 안내」에서 확인해 주세요.</li><li>접수는 <a href="' + CFG.site + '" target="_blank" rel="noopener">센터 홈페이지</a>에서 할 수 있습니다.</li></ul>';
       }
       function renderFinder(){
         var out = document.getElementById('fd-out'); if(!out) return;
@@ -3545,7 +3545,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
         var html = '<div class="lang-pick">' +
           '<button class="lp" data-open="easy"><b>쉬운 말 안내</b><span>꼭 필요한 내용만 쉬운 말로</span></button>' +
           '<button class="lp" data-open="english"><b>English Guide</b><span>Hours · Closed days · Parking · Contact</span></button>' +
-          '</div><div class="sm-foot no-read">각 화면 위쪽 「읽어주기」 버튼을 누르면 휴대폰이 소리 내어 읽어 줍니다(기종에 따라 지원되지 않을 수 있음).</div>';
+          '</div><ul class="fine no-read"><li>화면 위쪽 「읽어주기」를 누르면 휴대폰이 소리 내어 읽어 줍니다.</li><li>일부 기종에서는 지원되지 않을 수 있습니다.</li></ul>';
         openSheet('쉬운 말 · English', html);
       }
 
@@ -3639,7 +3639,7 @@ body .pc-qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border-
             (!picked.length ? '<div class="cc-res empty" aria-live="polite"><span>프로그램을 선택하면<br>월 예상 합계를 보여 드립니다</span></div>' : '<div class="cc-res" aria-live="polite"><span>선택 ' + (picked.length - skip) + '개 · '+(picked.some(function(p){ return p.free && p.n.indexOf('헬스장') !== 0; })?'예상 합계(일일 이용은 1회분)':'월 예상 합계')+'</span><b>' + won(total) + '</b><em>' + (total < normal ? '<s>' + won(normal) + '</s> · ' + won(normal - total) + ' 할인' : '정상 요금') + (docs.length ? '<br>준비 서류: ' + esc(docs.join(', ')) : '') + '</em></div>') +
             (lines ? '<div class="cc-cart">' + lines + '</div><div class="chips"><button type="button" class="chip" data-clear="1">선택 모두 지우기</button></div>' : '') + week(picked) +
             '<a class="cc-go" href="' + CFG.site + '" target="_blank" rel="noopener">온라인 접수 바로가기</a>' +
-            '<div class="sm-foot no-read">한 사람 기준 예상 금액입니다. 가족은 한 사람씩 계산해 주세요. 실제 결제 금액은 접수 시 확정됩니다.<br>할인이 겹치면 가장 높은 1개만 적용되고, 증빙서류를 지참해야 합니다.</div>';
+            '<ul class="fine no-read"><li>한 사람 기준 예상 금액입니다. 가족은 한 사람씩 계산해 주세요.</li><li>실제 결제 금액은 접수할 때 확정됩니다.</li><li>할인이 겹치면 가장 높은 1개만 적용됩니다.</li><li>할인을 받으려면 증빙서류를 지참해 주세요.</li></ul>';
         }
         function redraw(){ var top = shBody.scrollTop, l = box.querySelector('.mc-list'), lt = l ? l.scrollTop : 0; draw(); shBody.scrollTop = top; var n = box.querySelector('.mc-list'); if(n) n.scrollTop = lt; }
         box.addEventListener('change', function(e){
@@ -4216,7 +4216,7 @@ window.__IL=IL;
       '<div class="pc-kv"><div>주차한 시간<b class="k1"></b></div><div>지금 나가면<b class="k2"></b></div><div class="k3l"></div><div class="k4l"></div></div>'+
       '<div class="pc-when"><div class="pc-l">출차 시각 지정</div><input type="time" class="pc-out" aria-label="나갈 예정 시각"><output></output></div>'+
       '<div class="pc-act"><button type="button" class="pc-ics">요금 발생 10분 전 알림 (캘린더)</button><button type="button" class="pc-reset">초기화</button></div></div>'+
-    '<p class="pc-note">예상 금액입니다. 실제 요금은 출차 때 무인정산기 기준입니다.<br>수강·일일입장 무료주차는 1일 1회이며, 대관 이용은 「일반·대관」을 선택해 주세요.</p>');
+    '<ul class="fine pc-note"><li>예상 금액이며, 실제 요금은 출차할 때 무인정산기 기준입니다.</li><li>수강·일일입장 무료주차는 1일 1회입니다.</li><li>대관 이용은 「일반·대관」을 선택해 주세요.</li></ul>');
   var pill=el('button','ppill','<i>P</i><span></span>'); pill.type='button'; pill.hidden=true;
   pill.onclick=function(){ openCard('home','주차 안내'); };
   function tick(){
@@ -4416,7 +4416,7 @@ window.__IL=IL;
       '<div class="scroll"><table class="t-time"><thead><tr><th>항목</th><th>1시간</th><th>2시간</th></tr></thead><tbody>'+
         row('대관료',won(R.hall),won(R.hall*2))+row('조명료<br><small>항상 부과</small>',won(R.light),won(R.light*2))+
         row('냉방<br><small>사용 시</small>',won(R.cool),won(R.cool*2))+row('난방<br><small>사용 시</small>',won(R.heat),won(R.heat*2))+'</tbody></table></div>'+
-      '<div class="note warn rent-max"><strong>대관은 1회 최대 2시간</strong>입니다. 2시간을 넘는 이용이나 그 밖의 문의는 담당자 전화(<a href="tel:029015178">02-901-5178</a>)로 확인해 주세요.</div>'+
+      '<div class="note warn rent-max"><strong>대관은 1회 최대 2시간</strong>입니다. 2시간을 넘는 이용이나 그 밖의 문의는 담당자에게 확인해 주세요.<br><a href="tel:029015178">전화 02-901-5178</a></div>'+
       '<div class="rc"><h4>대관 예상 요금 계산</h4>'+
         '<div class="rc-l">이용 시간</div><div class="rc-seg two" data-k="h">'+[1,2].map(function(n){ return '<button type="button" data-v="'+n+'">'+n+'시간</button>'; }).join('')+'</div>'+
         '<div class="rc-l">냉난방</div><div class="rc-seg" data-k="air"><button type="button" data-v="">사용 안 함</button><button type="button" data-v="cool">냉방</button><button type="button" data-v="heat">난방</button></div>'+
@@ -7322,5 +7322,53 @@ html:root[data-skin] body .ct .ct-q button{min-width:0;padding:0 4px;min-height:
 html:root[data-skin] body .ct .ct-h button{flex:none;white-space:nowrap}
 @media(max-width:360px){html:root[data-skin] body .ct .ct-h i{display:none}html:root[data-skin] body .ct .ct-h b{font-size:15.5px}html:root[data-skin] body .ct .ct-h button{padding:0 9px}}
 </style>
+<style id="v99-tidy">
+ul.fine{list-style:none;margin:14px 0 0;padding:11px 13px;border-radius:14px;background:var(--sand,#f3f5fb);color:var(--ink-3);font-size:12px;line-height:1.65;text-align:left}
+ul.fine li{position:relative;margin:0;padding-left:11px;word-break:keep-all;text-wrap:pretty}
+ul.fine li+li{margin-top:3px}
+ul.fine li::before{content:"·";position:absolute;left:1px;font-weight:800}
+ul.fine a{color:inherit;font-weight:800}
+.nw{white-space:nowrap}
+ul.fine.pc-note li{text-align:left}
+ul.dot li{text-align:left!important}
+.pc ul.fine.pc-note{margin:10px 0 0;background:transparent;padding:0 2px}
+.note,.mn-lead,ul.dot li,ul.fine li{text-align:justify;word-break:keep-all;text-wrap:pretty}
+.note a[href^="tel:"],.fine a[href^="tel:"],ul.dot a[href^="tel:"]{white-space:nowrap}
+.jump{gap:5px}
+.jump button{padding-left:11px;padding-right:11px}
+</style>
 </body>
 </html>
+<script>
+(function(){
+  var SEL='.note,li,dd,p,.sm-foot', WJ='\u2060';
+  function glue(t){
+    return t.split(/(\s+)/).map(function(w){
+      if(!w || w.length>12 || w.indexOf(WJ)>-1) return w;
+      return w.replace(/([^\s·])·(?=[^\s·])/g,'$1'+WJ+'·'+WJ)
+              .replace(/(\d)-(?=\d)/g,'$1-'+WJ)
+              .replace(/([%’”」)])(?=[가-힣])/g,'$1'+WJ)
+              .replace(/([가-힣%])\((?=\S)/g,'$1'+WJ+'(');
+    }).join('');
+  }
+  function run(){
+    var cells=document.querySelectorAll('td,th');
+    for(var k=0;k<cells.length;k++){
+      var x=cells[k].textContent.replace(/\s+/g,'');
+      if(/^[월화수목금토일](·[월화수목금토일])+$/.test(x) || /^일?\(2·4주\)$/.test(x)) cells[k].classList.add('nw');
+    }
+    var els=document.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++){
+      var c=els[i].childNodes;
+      for(var j=0;j<c.length;j++){
+        var n=c[j]; if(n.nodeType!==3) continue;
+        var v=glue(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v;
+      }
+    }
+  }
+  var wait=0;
+  new MutationObserver(function(){ if(!wait) wait=setTimeout(function(){ wait=0; run(); },60); })
+    .observe(document.body,{childList:true,subtree:true});
+  run();
+})();
+</script>
