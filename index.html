@@ -5021,9 +5021,15 @@ body.big .cls{font-size:16.5px}
   var URGENT=/가슴.{0,4}(아파|아프|통증|답답)|흉통|숨.{0,3}(안\s?쉬|못\s?쉬|막)|호흡\s?곤란|쓰러[졌져지]|의식.{0,3}(없|잃)|실신|심정지|골절|피가\s?(많이|안\s?멈)/;
   var HARD=/죽고\s?싶|자살|자해|살기\s?싫/;
   var PRIV=/(01\d[-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{6}[-\s]?[1-4]\d{6})|([\w.+-]+@[\w-]+\.[\w.]+)/;
+  /* AI 답변: 시험 중에는 암호를 저장한 기기에서만. server.json 의 aiOpen 이 true 면 누구나 */
+  var AIMEM='';
+  function aiPass(){ try{ return localStorage.getItem('dmsg.aipass')||AIMEM; }catch(e){ return AIMEM; } }
+  function aiSave(v){ AIMEM=v; try{ if(v) localStorage.setItem('dmsg.aipass',v); else localStorage.removeItem('dmsg.aipass'); }catch(e){} }
+  function aiOn(){ return !!window.__dmAI && (!!window.__dmAIopen || !!aiPass()); }
+  function aiSub(){ return aiOn()?'AI가 답합니다 · 질문은 외부 AI로 전송 · 개인정보 금지':'센터 안내 자료로 답합니다'; }
   function chat(q){
     if(C){ if(q) C.ask(q); return; }
-    var w=el('div','ct','<div class="ct-box" role="dialog" aria-modal="true" aria-label="D-MSG 도우미"><div class="ct-h"><i>D</i><div><b>무엇이 궁금하세요?</b><small>'+(window.__dmAI?'AI가 답합니다 · 개인정보는 적지 마세요':'센터 안내 자료로 답합니다')+'</small></div><button type="button" data-r="ask">담당자 질문</button><button type="button" data-x>닫기</button></div>'+
+    var w=el('div','ct','<div class="ct-box" role="dialog" aria-modal="true" aria-label="D-MSG 도우미"><div class="ct-h"><i>D</i><div><b>무엇이 궁금하세요?</b><small>'+aiSub()+'</small></div><button type="button" data-r="ask">담당자 질문</button><button type="button" data-x>닫기</button></div>'+
       '<div class="ct-log" aria-live="polite"></div><div class="ct-q">'+ROOT.map(function(a){ return '<button type="button" data-r="'+a[1]+'">'+a[0]+'</button>'; }).join('')+'</div>'+
       '<form class="ct-f"><input type="text" placeholder="예: 저녁 요가 수강료" aria-label="질문 입력" autocomplete="off" maxlength="100"><button type="submit">묻기</button></form></div>');
     document.body.appendChild(w); count('chat');
@@ -5038,13 +5044,20 @@ body.big .cls{font-size:16.5px}
       add(esc(v),'usr');
       if(HARD.test(v)){ E.say('혼자 견디기 힘든 마음이 드시면 지금 <b>자살예방상담전화 109</b>(24시간)에 전화해 주세요. 위급하면 <b>119</b>입니다.',[['109 전화','tel:109',1],['119 전화','tel:119',1]]); return; }
       if(URGENT.test(v)){ E.say('몸에 이상이 있으면 운동을 바로 멈추고 가까운 직원에게 알려 주세요. 위급하면 <b>119</b>에 전화하세요.',[['119 전화','tel:119',1]]); return; }
-      var AI=window.__dmAI||'';
+      var cmd=v.replace(/\s+/g,'').toLowerCase(), sub=$('.ct-h small',w);
+      if(window.__dmAI&&cmd==='ai시험'){
+        var pw=(window.prompt('AI 시험 암호를 입력해 주세요')||'').trim();
+        if(pw){ aiSave(pw); sub.textContent=aiSub(); E.say('AI 시험 모드를 켰습니다. 이제 질문해 주세요.'); } else E.say('암호를 입력하지 않아 그대로 둡니다.');
+        return;
+      }
+      if(window.__dmAI&&cmd==='ai끄기'){ aiSave(''); sub.textContent=aiSub(); E.say('AI 시험 모드를 껐습니다.'); return; }
+      var AI=aiOn()?window.__dmAI:'';
       if(!AI||PRIV.test(v)){ E.free(v); return; }
       var wait=add('<span class="typing"><i></i><i></i><i></i></span>');
       var ctl=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(ctl) ctl.abort(); },12000);
       var sendQ=(LAST&&/^(그럼|그러면|그거|거기|그건)/.test(v))?[].concat(LAST).join(', ')+' '+v:v;
-      fetch(AI.replace(/\/+$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:sendQ}),signal:ctl?ctl.signal:undefined})
-        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      fetch(AI.replace(/\/+$/,'')+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:sendQ,pass:aiPass()||undefined}),signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(r.status===401&&aiPass()){ aiSave(''); if(log.isConnected){ $('.ct-h small',w).textContent=aiSub(); E.say('AI 시험 암호가 맞지 않아 일반 답변으로 안내합니다. 「AI 시험」을 입력하면 암호를 다시 넣을 수 있습니다.'); } } if(!r.ok) throw 0; return r.json(); })
         .then(function(d){ clearTimeout(t); if(!log.isConnected) return; if(!d||d.by!=='ai'||!d.a) throw 0; wait.remove();
           add('<span class="hp-tag">AI 답변</span><br>'+esc(d.a).replace(/\n/g,'<br>')+'<small class="hp-n">AI 답변은 틀릴 수 있습니다. 중요한 내용은 전화로 확인해 주세요.</small><div class="acts"><a href="tel:029015170">종합안내 전화</a></div>'); })
         .catch(function(){ clearTimeout(t); if(!log.isConnected) return; wait.remove(); E.free(v); });
@@ -5099,7 +5112,7 @@ body.big .cls{font-size:16.5px}
   document.addEventListener('visibilitychange',function(){ if(!document.hidden){ paint(); check(); } });
   function load(f){ return fetch(f+'?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }); }
   Promise.all([load('notice.json'),load('server.json')]).then(function(a){
-    NOTICE=a[0]||{}; SERVER=window.DMSG_SERVER||(a[1]&&a[1].url)||''; window.__dmAI=window.DMSG_AI||(a[1]&&a[1].ai)||''; paint(); ping(); setTimeout(check,1500);
+    NOTICE=a[0]||{}; SERVER=window.DMSG_SERVER||(a[1]&&a[1].url)||''; window.__dmAI=window.DMSG_AI||(a[1]&&a[1].ai)||''; window.__dmAIopen=!!(window.DMSG_AI||(a[1]&&a[1].aiOpen)); paint(); ping(); setTimeout(check,1500);
     var go=(location.search.match(/[?&]go=(chat|my|ask)/)||[])[1];
     if(go) setTimeout(function(){ go==='chat'?chat():go==='my'?mySheet():qna(); },500);
   });
